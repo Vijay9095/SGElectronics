@@ -1,0 +1,1829 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> SG Electronics - Smart Platform for Electronic Services</title>
+    <meta name="description" content="India's smartest platform for electronic appliance services">
+    
+    <link rel="icon" href="WhatsApp Image.jpeg">
+
+    <style>
+    :root {
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent1: #3b82f6;
+      --accent2: #06b6d4;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: #d1d5db;
+      --glass: rgba(255,255,255,0.7);
+      --radius: 12px;
+      --purple: #862384;
+      --orange: #f55139;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html, body {
+      height: 100%;
+      font-family: 'Inter', 'Noto Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      color: #1f2937;
+      line-height: 1.5;
+    }
+    
+    /* Navigation */
+    .main-nav {
+      background: white;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .nav-logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--purple);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .nav-logo span {
+      color: var(--orange);
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    
+    .nav-link {
+      color: #4b5563;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    
+    .nav-link:hover {
+      background: #f3f4f6;
+      color: var(--purple);
+    }
+    
+    .nav-link.active {
+      background: var(--purple);
+      color: white;
+    }
+    
+    /* Hero Section */
+    .hero-section {
+      padding: 120px 48px 80px;
+      text-align: center;
+      background: linear-gradient(135deg, #862384 0%, #6b196a 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 20px;
+      border-radius: 30px;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+    
+    .hero-title {
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .hero-subtitle {
+      font-size: 20px;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto 48px;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+    
+    /* Cards & Containers */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    
+    .section {
+      padding: 80px 0;
+    }
+    
+    .section-title {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 48px;
+      text-align: center;
+      color: #1f2937;
+    }
+    
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 24px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(90deg, var(--purple), var(--orange));
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(134, 35, 132, 0.3);
+    }
+    
+    .btn-secondary {
+      background: white;
+      color: var(--purple);
+      border: 2px solid var(--purple);
+    }
+    
+    .btn-secondary:hover {
+      background: var(--purple);
+      color: white;
+    }
+    
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+    
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    
+    .stat-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    
+    .stat-number {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--purple);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    
+    .stat-label {
+      color: var(--muted);
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    /* Service Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+    
+    .service-card {
+      padding: 32px;
+      text-align: center;
+      border-top: 4px solid var(--purple);
+    }
+    
+    .service-icon {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+    
+    .service-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #1f2937;
+    }
+    
+    .service-desc {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    
+    /* Dashboard Styles */
+    .dashboard {
+      padding: 48px;
+      min-height: calc(100vh - 200px);
+    }
+    
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    
+    .dashboard-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+    
+    .filters {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: white;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    
+    .filter-btn:hover {
+      background: #f9fafb;
+    }
+    
+    .filter-btn.active {
+      background: var(--purple);
+      color: white;
+      border-color: var(--purple);
+    }
+    
+    /* Requests Table */
+    .requests-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    
+    .requests-table th {
+      background: #f9fafb;
+      padding: 16px;
+      text-align: left;
+      font-weight: 600;
+      color: #4b5563;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .requests-table td {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .requests-table tr:hover {
+      background: #f9fafb;
+    }
+    
+    /* Status badges */
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    
+    .status-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    
+    .status-in-progress {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    
+    .status-completed {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    
+    .status-cancelled {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    
+    .status-assigned {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+    
+    /* Forms */
+    .form-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .form-group {
+      margin-bottom: 24px;
+    }
+    
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #374151;
+    }
+    
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 16px;
+      transition: border-color 0.2s;
+    }
+    
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(134, 35, 132, 0.1);
+    }
+    
+    /* Login Form */
+    .login-container {
+      max-width: 400px;
+      margin: 100px auto;
+      padding: 40px;
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    }
+    
+    .login-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-align: center;
+      color: var(--purple);
+    }
+    
+    .login-subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+    
+    /* Request Details Card */
+    .request-details-card {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .detail-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 20px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .detail-label {
+      font-weight: 600;
+      color: #4b5563;
+    }
+    
+    .detail-value {
+      color: #1f2937;
+    }
+    
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .main-nav {
+        padding: 16px 24px;
+        flex-direction: column;
+        gap: 16px;
+      }
+      
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .hero-section {
+        padding: 80px 24px 60px;
+      }
+      
+      .hero-title {
+        font-size: 36px;
+      }
+      
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .section {
+        padding: 48px 0;
+      }
+      
+      .section-title {
+        font-size: 28px;
+      }
+      
+      .dashboard {
+        padding: 24px;
+      }
+      
+      .dashboard-header {
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .requests-table {
+        display: block;
+        overflow-x: auto;
+      }
+      
+      .login-container {
+        margin: 40px auto;
+        padding: 24px;
+      }
+      
+      .detail-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+    
+    /* Utility Classes */
+    .hidden {
+      display: none !important;
+    }
+    
+    .text-center {
+      text-align: center;
+    }
+    
+    .mt-4 { margin-top: 24px; }
+    .mb-4 { margin-bottom: 24px; }
+    .mt-8 { margin-top: 32px; }
+    .mb-8 { margin-bottom: 32px; }
+    .p-4 { padding: 24px; }
+    
+    /* Animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-fade-in {
+      animation: fadeIn 0.6s ease-out;
+    }
+    
+    /* Footer */
+    .footer {
+      background: #111827;
+      color: white;
+      padding: 48px 24px;
+      margin-top: 80px;
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 48px;
+    }
+    
+    .footer-section h3 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: white;
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 8px;
+    }
+    
+    .footer-links a {
+      color: #9ca3af;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    
+    .footer-links a:hover {
+      color: white;
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 32px;
+      margin-top: 32px;
+      border-top: 1px solid #374151;
+      color: #9ca3af;
+      font-size: 14px;
+    }
+    
+    /* Login/Signup buttons */
+    .auth-buttons {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    
+    .user-greeting {
+      color: var(--purple);
+      font-weight: 600;
+      margin-right: 12px;
+    }
+    
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .modal.active {
+      display: flex;
+    }
+    
+    .modal-content {
+      background: white;
+      border-radius: var(--radius);
+      padding: 32px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    
+    .modal-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--purple);
+    }
+    
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 24px;
+      cursor: pointer;
+      padding: 0;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+    }
+    
+    .modal-close:hover {
+      background: #f3f4f6;
+      color: var(--purple);
+    }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <a href="#home" class="nav-logo">SG<span>Electronics</span></a>
+        <div class="nav-links">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#services" class="nav-link">Services</a>
+            <a href="#dashboard" class="nav-link">My Requests</a>
+            <div class="auth-buttons" id="authButtons">
+                <button class="btn btn-secondary" onclick="showLoginForm()">Login</button>
+                <button class="btn btn-primary" onclick="showSignupForm()">Sign Up</button>
+            </div>
+            <div id="userGreeting" class="hidden">
+                <span class="user-greeting" id="userName">Guest User</span>
+                <button class="btn btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main App Container -->
+    <div id="app" class="animate-fade-in">
+        <!-- Content will be loaded here -->
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SG Electronics</h3>
+                <p>India's smartest platform for electronic appliance services.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Our Services</a></li>
+                    <li><a href="#dashboard">My Requests</a></li>
+                    <li><a href="#new-request">Book Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li>📍 Edappadi, Tamil Nadu</li>
+                    <li>📞 +91 9360760657</li>
+                    <li>✉️ support@sgelectronics.in</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 SG Electronics. All rights reserved.developed by vigneshwaran
+        </div>
+    </footer>
+
+    <!-- Request Details Modal -->
+    <div id="requestModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Service Request Details</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="requestModalContent">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // ========== UTILITY FUNCTIONS ==========
+    function qs(selector, context = document) { return context.querySelector(selector); }
+    function qsa(selector, context = document) { return Array.from((context || document).querySelectorAll(selector)); }
+    function el(html) { const tmp = document.createElement('div'); tmp.innerHTML = html.trim(); return tmp.firstChild; }
+    function uid(prefix = 'id') { return prefix + '_' + Math.random().toString(36).slice(2, 9); }
+    
+    function storageGet(key) { 
+        try {
+            const item = localStorage.getItem(key);
+            return item ? JSON.parse(item) : null;
+        } catch(e) {
+            return null;
+        }
+    }
+    
+    function storageSet(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+    
+    function escapeHtml(s) { 
+        if (s == null) return '';
+        return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+    
+    // ========== DATA MANAGEMENT ==========
+    function ensureData() {
+        // Use the same data as admin page
+        if (!storageGet('serviceRequests')) {
+            // This will be initialized by either page
+            storageSet('serviceRequests', []);
+        }
+        
+        if (!storageGet('users')) {
+            // Default customer for demo
+            storageSet('users', [
+                { 
+                    id: 'cust_demo', 
+                    email: 'customer@sgelectronics.in', 
+                    password: 'customer123', 
+                    role: 'customer', 
+                    name: 'Demo Customer',
+                    phone: '+91 9876543210',
+                    address: 'Delhi, India',
+                    createdAt: new Date().toISOString()
+                }
+            ]);
+        }
+        
+        if (!storageGet('currentUser')) {
+            storageSet('currentUser', null);
+        }
+    }
+    
+    // ========== STATE MANAGEMENT ==========
+    let currentUser = storageGet('currentUser');
+    
+    function updateAuthUI() {
+        const authButtons = qs('#authButtons');
+        const userGreeting = qs('#userGreeting');
+        const userName = qs('#userName');
+        
+        if (currentUser) {
+            authButtons.classList.add('hidden');
+            userGreeting.classList.remove('hidden');
+            userName.textContent = currentUser.name;
+        } else {
+            authButtons.classList.remove('hidden');
+            userGreeting.classList.add('hidden');
+        }
+    }
+    
+    function navigateTo(hash) {
+        location.hash = hash;
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+    }
+    
+    function closeModal() {
+        qs('#requestModal').classList.remove('active');
+    }
+    
+    // ========== ROUTER ==========
+    function router() {
+        const hash = location.hash || '#home';
+        
+        if (hash === '#dashboard' || hash === '#/dashboard') {
+            if (!currentUser) {
+                showLoginForm(true);
+            } else {
+                renderCustomerDashboard();
+            }
+        } else if (hash === '#new-request') {
+            if (!currentUser) {
+                showLoginForm(true);
+            } else {
+                renderNewRequestForm();
+            }
+        } else if (hash === '#services' || hash === '#/services') {
+            renderServicesPage();
+        } else {
+            renderHomePage();
+        }
+    }
+    
+    // ========== AUTHENTICATION ==========
+    function showLoginForm(redirectToDashboard = false) {
+        const app = qs('#app');
+        app.innerHTML = '';
+        
+        const node = el(`
+            <div class="login-container">
+                <h2 class="login-title">Welcome Back</h2>
+                <p class="login-subtitle">Sign in to manage your service requests</p>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" id="loginEmail" required 
+                               placeholder="your@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-input" id="loginPassword" required 
+                               placeholder="Enter your password">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 24px;">
+                        Sign In
+                    </button>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <p style="color: var(--muted);">Don't have an account? 
+                        <a href="javascript:void(0)" onclick="showSignupForm()" 
+                           style="color: var(--purple); font-weight: 600;">Sign up here</a>
+                    </p>
+                    <p style="color: var(--muted); font-size: 14px; margin-top: 8px;">
+                        Demo: customer@sgelectronics.in / customer123
+                    </p>
+                    <button class="btn btn-secondary mt-4" onclick="navigateTo('#home')" 
+                            style="width: 100%;">
+                        ← Back to Home
+                    </button>
+                </div>
+            </div>
+        `);
+        
+        app.appendChild(node);
+        
+        qs('#loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = qs('#loginEmail').value;
+            const password = qs('#loginPassword').value;
+            
+            const users = storageGet('users') || [];
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                storageSet('currentUser', user);
+                updateAuthUI();
+                alert(`Welcome back, ${user.name}!`);
+                
+                if (redirectToDashboard) {
+                    navigateTo('#dashboard');
+                } else {
+                    navigateTo('#home');
+                }
+            } else {
+                alert('Invalid email or password. Please try again.');
+            }
+        });
+    }
+    
+    function showSignupForm() {
+        const app = qs('#app');
+        app.innerHTML = '';
+        
+        const node = el(`
+            <div class="login-container">
+                <h2 class="login-title">Create Account</h2>
+                <p class="login-subtitle">Sign up to start using our services</p>
+                
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" class="form-input" id="signupName" required 
+                               placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email Address *</label>
+                        <input type="email" class="form-input" id="signupEmail" required 
+                               placeholder="your@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Phone Number *</label>
+                        <input type="tel" class="form-input" id="signupPhone" required 
+                               placeholder="+91 9876543210">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Address</label>
+                        <textarea class="form-textarea" id="signupAddress" rows="2"
+                                  placeholder="Enter your address"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Password *</label>
+                        <input type="password" class="form-input" id="signupPassword" required 
+                               placeholder="Create a password">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Confirm Password *</label>
+                        <input type="password" class="form-input" id="signupConfirmPassword" required 
+                               placeholder="Confirm your password">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 24px;">
+                        Create Account
+                    </button>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <p style="color: var(--muted);">Already have an account? 
+                        <a href="javascript:void(0)" onclick="showLoginForm()" 
+                           style="color: var(--purple); font-weight: 600;">Sign in here</a>
+                    </p>
+                    <button class="btn btn-secondary mt-4" onclick="navigateTo('#home')" 
+                            style="width: 100%;">
+                        ← Back to Home
+                    </button>
+                </div>
+            </div>
+        `);
+        
+        app.appendChild(node);
+        
+        qs('#signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = qs('#signupName').value;
+            const email = qs('#signupEmail').value;
+            const phone = qs('#signupPhone').value;
+            const address = qs('#signupAddress').value;
+            const password = qs('#signupPassword').value;
+            const confirmPassword = qs('#signupConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            const users = storageGet('users') || [];
+            
+            if (users.some(u => u.email === email)) {
+                alert('An account with this email already exists!');
+                return;
+            }
+            
+            const newUser = {
+                id: uid('cust'),
+                name: name,
+                email: email,
+                phone: phone,
+                address: address,
+                password: password,
+                role: 'customer',
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            storageSet('users', users);
+            
+            currentUser = newUser;
+            storageSet('currentUser', newUser);
+            updateAuthUI();
+            
+            alert('Account created successfully! Welcome to SG Electronics.');
+            navigateTo('#dashboard');
+        });
+    }
+    
+    function logout() {
+        if (confirm('Are you sure you want to logout?')) {
+            currentUser = null;
+            storageSet('currentUser', null);
+            updateAuthUI();
+            navigateTo('#home');
+        }
+    }
+    
+    // ========== RENDER FUNCTIONS ==========
+    
+    // 1. HOME PAGE
+    function renderHomePage() {
+        const app = qs('#app');
+        app.innerHTML = '';
+        
+        const node = el(`
+            <div>
+                <!-- Hero Section -->
+                <section class="hero-section">
+                    <div class="container">
+                        
+                        <h1 class="hero-title">Time Saved. Money Saved.</h1>
+                        <p class="hero-subtitle">Join India's Smartest Platform for Electronic Appliance Services</p>
+                        <div class="hero-buttons">
+                            ${currentUser ? 
+                                `<button class="btn btn-primary" onclick="navigateTo('#new-request')">
+                                    🔧 Request Service
+                                </button>` :
+                                `<button class="btn btn-primary" onclick="showSignupForm()">
+                                    🚀 Get Started
+                                </button>`
+                            }
+                            ${currentUser ? 
+                                `<button class="btn btn-secondary" onclick="navigateTo('#dashboard')">
+                                    📊 My Requests
+                                </button>` :
+                                `<button class="btn btn-secondary" onclick="showLoginForm()">
+                                    🔐 Customer Login
+                                </button>`
+                            }
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Stats Section -->
+                <section class="section">
+                    <div class="container">
+                        <h2 class="section-title">Why Choose SG Electronics?</h2>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-number">1,250+</div>
+                                <div class="stat-label">Services Completed</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">24/7</div>
+                                <div class="stat-label">Support Available</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">98%</div>
+                                <div class="stat-label">Customer Satisfaction</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">50+</div>
+                                <div class="stat-label">Expert Technicians</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Services Section -->
+                <section class="section" style="background: #f9fafb;">
+                    <div class="container">
+                        <h2 class="section-title" id="services">Our Services</h2>
+                        <div class="services-grid">
+                            <div class="service-card card">
+                                <div class="service-icon">🧺</div>
+                                <h3 class="service-title">Washing Machine</h3>
+                                <p class="service-desc">Repair, installation, and maintenance of all washing machine brands</p>
+                            </div>
+                            <div class="service-card card">
+                                <div class="service-icon">❄️</div>
+                                <h3 class="service-title">AC Service</h3>
+                                <p class="service-desc">AC installation, gas refill, repair, and annual maintenance</p>
+                            </div>
+                            <div class="service-card card">
+                                <div class="service-icon">🧊</div>
+                                <h3 class="service-title">Refrigerator</h3>
+                                <p class="service-desc">Cooling issues, compressor repair, and general maintenance</p>
+                            </div>
+                            <div class="service-card card">
+                                <div class="service-icon">🔥</div>
+                                <h3 class="service-title">Microwave Oven</h3>
+                                <p class="service-desc">Heating element replacement and electronic repairs</p>
+                            </div>
+                            <div class="service-card card">
+                                <div class="service-icon">📺</div>
+                                <h3 class="service-title">Television</h3>
+                                <p class="service-desc">Panel repair, motherboard issues, and installation services</p>
+                            </div>
+                            <div class="service-card card">
+                                <div class="service-icon">💧</div>
+                                <h3 class="service-title">Water Purifier</h3>
+                                <p class="service-desc">Filter replacement, installation, and maintenance services</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- How It Works -->
+                <section class="section">
+                    <div class="container">
+                        <h2 class="section-title">How It Works</h2>
+                        <div class="services-grid">
+                            <div class="service-card card">
+                                <div class="service-icon">📝</div>
+                                <h3 class="service-title">1. Book Service</h3>
+                                <p class="service-desc">Fill our simple form with appliance details and issue description</p>
+                            </div>
+                            <div class="service-card card">
+                                <div class="service-icon">👨‍🔧</div>
+                                <h3 class="service-title">2. Technician Assigned</h3>
+                                <p class="service-desc">Our expert technician will be assigned and contact you shortly</p>
+                            </div>
+                            <div class="service-card card">
+                                <div class="service-icon">🔧</div>
+                                <h3 class="service-title">3. Service Delivered</h3>
+                                <p class="service-desc">Technician visits, diagnoses, and repairs with genuine parts</p>
+                            </div>
+                            <div class="service-card card">
+                                <div class="service-icon">⭐</div>
+                                <h3 class="service-title">4. Rate & Review</h3>
+                                <p class="service-desc">Share your experience and help us improve our services</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        `);
+        
+        app.appendChild(node);
+    }
+    
+    // 2. CUSTOMER DASHBOARD
+    function renderCustomerDashboard() {
+        const app = qs('#app');
+        app.innerHTML = '';
+        
+        const requests = storageGet('serviceRequests') || [];
+        const userRequests = requests.filter(req => req.userId === currentUser.id);
+        
+        const stats = {
+            total: userRequests.length,
+            pending: userRequests.filter(r => r.status === 'pending').length,
+            assigned: userRequests.filter(r => r.status === 'assigned').length,
+            inProgress: userRequests.filter(r => r.status === 'in-progress').length,
+            completed: userRequests.filter(r => r.status === 'completed').length,
+            cancelled: userRequests.filter(r => r.status === 'cancelled').length
+        };
+        
+        const node = el(`
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">Welcome, ${currentUser.name}</h1>
+                    <div style="display: flex; gap: 12px;">
+                        <button class="btn btn-primary" onclick="navigateTo('#new-request')">
+                            + New Service Request
+                        </button>
+                        <button class="btn btn-secondary" onclick="showEditProfile()">
+                            👤 Profile
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">${stats.total}</div>
+                        <div class="stat-label">Total Requests</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${stats.pending}</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${stats.inProgress}</div>
+                        <div class="stat-label">In Progress</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${stats.completed}</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                </div>
+                
+                <!-- Filters -->
+                <div class="filters">
+                    <button class="filter-btn active" onclick="filterRequests('all')">All</button>
+                    <button class="filter-btn" onclick="filterRequests('pending')">Pending</button>
+                    <button class="filter-btn" onclick="filterRequests('assigned')">Assigned</button>
+                    <button class="filter-btn" onclick="filterRequests('in-progress')">In Progress</button>
+                    <button class="filter-btn" onclick="filterRequests('completed')">Completed</button>
+                </div>
+                
+                <!-- Requests Table -->
+                <div class="card p-4">
+                    <h3 style="margin-bottom: 20px;">Your Service Requests</h3>
+                    ${userRequests.length === 0 ? 
+                        `<div class="text-center" style="padding: 40px;">
+                            <p style="color: var(--muted); margin-bottom: 24px;">No service requests yet.</p>
+                            <button class="btn btn-primary" onclick="navigateTo('#new-request')">
+                                Create Your First Request
+                            </button>
+                        </div>` : 
+                        `
+                        <div style="overflow-x: auto;">
+                            <table class="requests-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Appliance</th>
+                                        <th>Service Type</th>
+                                        <th>Technician</th>
+                                        <th>Status</th>
+                                        <th>Created</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${userRequests.map(req => `
+                                        <tr>
+                                            <td>#${req.id.slice(-6)}</td>
+                                            <td>${escapeHtml(req.brand)} ${escapeHtml(req.category)}</td>
+                                            <td>${escapeHtml(req.serviceType)}</td>
+                                            <td>${req.assignedName ? escapeHtml(req.assignedName) : 'Not assigned'}</td>
+                                            <td><span class="status-badge status-${req.status || 'pending'}">${escapeHtml(req.status || 'Pending')}</span></td>
+                                            <td>${new Date(req.createdAt).toLocaleDateString()}</td>
+                                            <td>
+                                                <button class="btn btn-small" onclick="viewRequestDetails('${req.id}')">View</button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                        `
+                    }
+                </div>
+            </div>
+        `);
+        
+        app.appendChild(node);
+    }
+    
+    // 3. NEW SERVICE REQUEST FORM
+    function renderNewRequestForm() {
+        const app = qs('#app');
+        app.innerHTML = '';
+        
+        const node = el(`
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">New Service Request</h1>
+                    <button class="btn btn-secondary" onclick="navigateTo('#dashboard')">
+                        ← Back to Dashboard
+                    </button>
+                </div>
+                
+                <div class="form-container">
+                    <div class="card p-4">
+                        <form id="serviceForm">
+                            <div class="form-group">
+                                <label class="form-label">Your Name *</label>
+                                <input type="text" class="form-input" id="customerName" required 
+                                       value="${currentUser.name}" readonly>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Contact Number *</label>
+                                <input type="tel" class="form-input" id="contactNumber" required 
+                                       value="${currentUser.phone}" placeholder="+91 9876543210">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-input" id="email" 
+                                       value="${currentUser.email}" readonly>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Appliance Category *</label>
+                                <select class="form-select" id="category" required>
+                                    <option value="">Select category</option>
+                                    <option value="Washing Machine">Washing Machine</option>
+                                    <option value="AC">Air Conditioner</option>
+                                    <option value="Refrigerator">Refrigerator</option>
+                                    <option value="Microwave Oven">Microwave Oven</option>
+                                    <option value="TV">Television</option>
+                                    <option value="Water Purifier">Water Purifier</option>
+                                    <option value="Geyser">Geyser</option>
+                                    <option value="Chimney">Kitchen Chimney</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Brand *</label>
+                                <input type="text" class="form-input" id="brand" required 
+                                       placeholder="e.g., Samsung, LG, Voltas, Whirlpool">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Model (Optional)</label>
+                                <input type="text" class="form-input" id="model" 
+                                       placeholder="Enter model number if known">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Service Type *</label>
+                                <select class="form-select" id="serviceType" required>
+                                    <option value="">Select type</option>
+                                    <option value="repair">Repair</option>
+                                    <option value="installation">Installation</option>
+                                    <option value="maintenance">Annual Maintenance</option>
+                                    <option value="checkup">General Checkup</option>
+                                    <option value="emergency">Emergency Service</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Location *</label>
+                                <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+                                    <input type="text" class="form-input" id="location" required 
+                                           value="${currentUser.address || ''}" placeholder="Enter your complete address">
+                                    <button type="button" class="btn btn-secondary" onclick="getLocation()" style="white-space: nowrap;">
+                                        📍 Get Location
+                                    </button>
+                                </div>
+                                <div id="locationInfo" style="font-size: 12px; color: var(--muted);"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Problem Description *</label>
+                                <textarea class="form-textarea" id="description" rows="4" required 
+                                          placeholder="Describe the issue in detail..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Preferred Date & Time</label>
+                                <input type="datetime-local" class="form-input" id="preferredTime">
+                            </div>
+                            
+                            <div style="display: flex; gap: 12px; margin-top: 32px;">
+                                <button type="submit" class="btn btn-primary" style="flex: 1;">
+                                    Submit Service Request
+                                </button>
+                                <button type="button" class="btn btn-secondary" onclick="navigateTo('#dashboard')">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        `);
+        
+        app.appendChild(node);
+        
+        // Form submission
+        qs('#serviceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const request = {
+                id: uid('req'),
+                userId: currentUser.id,
+                customerName: qs('#customerName').value,
+                contactNumber: qs('#contactNumber').value,
+                email: qs('#email').value,
+                category: qs('#category').value,
+                brand: qs('#brand').value,
+                model: qs('#model').value,
+                serviceType: qs('#serviceType').value,
+                location: qs('#location').value,
+                description: qs('#description').value,
+                preferredTime: qs('#preferredTime').value,
+                status: 'pending',
+                assignedTo: null,
+                assignedName: null,
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            };
+            
+            const requests = storageGet('serviceRequests') || [];
+            requests.push(request);
+            storageSet('serviceRequests', requests);
+            
+            alert('Service request submitted successfully! Our technician will contact you soon.');
+            navigateTo('#dashboard');
+        });
+    }
+    
+    // 4. SERVICES PAGE
+    function renderServicesPage() {
+        const app = qs('#app');
+        app.innerHTML = '';
+        
+        const node = el(`
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">Our Services</h1>
+                    <button class="btn btn-primary" onclick="navigateTo('#new-request')">
+                        📝 Book Service Now
+                    </button>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card card">
+                        <div class="service-icon">🧺</div>
+                        <h3 class="service-title">Washing Machine</h3>
+                        <p class="service-desc">Repair, installation, and maintenance of all washing machine brands</p>
+                        <ul style="text-align: left; margin-top: 12px; font-size: 14px; color: var(--muted);">
+                            <li>Motor repair & replacement</li>
+                            <li>Drum balancing issues</li>
+                            <li>Water leakage problems</li>
+                            <li>Control panel repair</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-card card">
+                        <div class="service-icon">❄️</div>
+                        <h3 class="service-title">AC Service</h3>
+                        <p class="service-desc">AC installation, gas refill, repair, and annual maintenance</p>
+                        <ul style="text-align: left; margin-top: 12px; font-size: 14px; color: var(--muted);">
+                            <li>Gas charging & leakage repair</li>
+                            <li>Compressor issues</li>
+                            <li>PCB board repair</li>
+                            <li>Regular cleaning & maintenance</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-card card">
+                        <div class="service-icon">🧊</div>
+                        <h3 class="service-title">Refrigerator</h3>
+                        <p class="service-desc">Cooling issues, compressor repair, and general maintenance</p>
+                        <ul style="text-align: left; margin-top: 12px; font-size: 14px; color: var(--muted);">
+                            <li>Cooling system repair</li>
+                            <li>Compressor replacement</li>
+                            <li>Ice maker issues</li>
+                            <li>Door seal replacement</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-card card">
+                        <div class="service-icon">📺</div>
+                        <h3 class="service-title">Television</h3>
+                        <p class="service-desc">Panel repair, motherboard issues, and installation services</p>
+                        <ul style="text-align: left; margin-top: 12px; font-size: 14px; color: var(--muted);">
+                            <li>LED/LCD panel repair</li>
+                            <li>Motherboard issues</li>
+                            <li>Sound system repair</li>
+                            <li>Wall mounting installation</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-card card">
+                        <div class="service-icon">💧</div>
+                        <h3 class="service-title">Water Purifier</h3>
+                        <p class="service-desc">Filter replacement, installation, and maintenance services</p>
+                        <ul style="text-align: left; margin-top: 12px; font-size: 14px; color: var(--muted);">
+                            <li>RO filter replacement</li>
+                            <li>Motor/pump repair</li>
+                            <li>TDS controller issues</li>
+                            <li>Annual maintenance contracts</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="service-card card">
+                        <div class="service-icon">🔥</div>
+                        <h3 class="service-title">Microwave Oven</h3>
+                        <p class="service-desc">Heating element replacement and electronic repairs</p>
+                        <ul style="text-align: left; margin-top: 12px; font-size: 14px; color: var(--muted);">
+                            <li>Magnetron replacement</li>
+                            <li>Control panel repair</li>
+                            <li>Turntable motor issues</li>
+                            <li>Door switch replacement</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card mt-8 p-4">
+                    <h3 style="margin-bottom: 16px;">Why Choose Our Services?</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                        <div>
+                            <h4 style="color: var(--purple); margin-bottom: 8px;">✔ Certified Technicians</h4>
+                            <p style="font-size: 14px; color: var(--muted);">All our technicians are certified and background verified.</p>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--purple); margin-bottom: 8px;">✔ Genuine Parts</h4>
+                            <p style="font-size: 14px; color: var(--muted);">We use only genuine spare parts with warranty.</p>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--purple); margin-bottom: 8px;">✔ Same Day Service</h4>
+                            <p style="font-size: 14px; color: var(--muted);">Emergency services available on the same day.</p>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--purple); margin-bottom: 8px;">✔ Affordable Pricing</h4>
+                            <p style="font-size: 14px; color: var(--muted);">Transparent pricing with no hidden charges.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `);
+        
+        app.appendChild(node);
+    }
+    
+    // ========== HELPER FUNCTIONS ==========
+    
+    function getLocation() {
+        const locationInput = qs('#location');
+        const locationInfo = qs('#locationInfo');
+        
+        locationInfo.textContent = 'Getting location...';
+        
+        if (!navigator.geolocation) {
+            locationInfo.textContent = 'Geolocation not supported by browser';
+            return;
+        }
+        
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                const lat = position.coords.latitude;
+                const lng = position.coords.longitude;
+                locationInput.value = `Lat: ${lat.toFixed(6)}, Lng: ${lng.toFixed(6)}`;
+                locationInfo.innerHTML = `
+                    Location obtained: ${lat.toFixed(6)}, ${lng.toFixed(6)}<br>
+                    <a href="https://maps.google.com/?q=${lat},${lng}" target="_blank">Open in Google Maps</a>
+                `;
+            },
+            (error) => {
+                locationInfo.textContent = 'Unable to retrieve location: ' + error.message;
+            },
+            { timeout: 10000 }
+        );
+    }
+    
+    function viewRequestDetails(requestId) {
+        const requests = storageGet('serviceRequests') || [];
+        const request = requests.find(req => req.id === requestId);
+        
+        if (!request) {
+            alert('Request not found!');
+            return;
+        }
+        
+        qs('#requestModalContent').innerHTML = `
+            <div class="request-details-card">
+                <div class="detail-row">
+                    <div class="detail-label">Service ID:</div>
+                    <div class="detail-value">#${request.id.slice(-6)}</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Status:</div>
+                    <div class="detail-value">
+                        <span class="status-badge status-${request.status || 'pending'}">
+                            ${request.status || 'Pending'}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Appliance:</div>
+                    <div class="detail-value">${escapeHtml(request.brand)} ${escapeHtml(request.category)}</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Model:</div>
+                    <div class="detail-value">${escapeHtml(request.model || 'N/A')}</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Service Type:</div>
+                    <div class="detail-value">${escapeHtml(request.serviceType)}</div>
+                </div>
+                
+                ${request.assignedName ? `
+                    <div class="detail-row">
+                        <div class="detail-label">Assigned Technician:</div>
+                        <div class="detail-value">${escapeHtml(request.assignedName)}</div>
+                    </div>
+                ` : ''}
+                
+                <div class="detail-row">
+                    <div class="detail-label">Location:</div>
+                    <div class="detail-value">${escapeHtml(request.location)}</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Problem Description:</div>
+                    <div class="detail-value">${escapeHtml(request.description)}</div>
+                </div>
+                
+                ${request.preferredTime ? `
+                    <div class="detail-row">
+                        <div class="detail-label">Preferred Time:</div>
+                        <div class="detail-value">${new Date(request.preferredTime).toLocaleString()}</div>
+                    </div>
+                ` : ''}
+                
+                <div class="detail-row">
+                    <div class="detail-label">Created:</div>
+                    <div class="detail-value">${new Date(request.createdAt).toLocaleString()}</div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">Last Updated:</div>
+                    <div class="detail-value">${new Date(request.updatedAt).toLocaleString()}</div>
+                </div>
+                
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                    <button class="btn btn-secondary" onclick="closeModal()" style="flex: 1;">
+                        Close
+                    </button>
+                </div>
+            </div>
+        `;
+        
+        qs('#requestModal').classList.add('active');
+    }
+    
+    function showEditProfile() {
+        const app = qs('#app');
+        app.innerHTML = '';
+        
+        const node = el(`
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">Edit Profile</h1>
+                    <button class="btn btn-secondary" onclick="navigateTo('#dashboard')">
+                        ← Back to Dashboard
+                    </button>
+                </div>
+                
+                <div class="form-container">
+                    <div class="card p-4">
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" class="form-input" id="profileName" required 
+                                       value="${currentUser.name}">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-input" id="profileEmail" 
+                                       value="${currentUser.email}" readonly>
+                                <p style="font-size: 12px; color: var(--muted); margin-top: 4px;">Email cannot be changed</p>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-input" id="profilePhone" required 
+                                       value="${currentUser.phone || ''}" placeholder="+91 9876543210">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Address</label>
+                                <textarea class="form-textarea" id="profileAddress" rows="3">${currentUser.address || ''}</textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">New Password (leave blank to keep current)</label>
+                                <input type="password" class="form-input" id="profileNewPassword" 
+                                       placeholder="Enter new password">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Confirm New Password</label>
+                                <input type="password" class="form-input" id="profileConfirmPassword" 
+                                       placeholder="Confirm new password">
+                            </div>
+                            
+                            <div style="display: flex; gap: 12px; margin-top: 32px;">
+                                <button type="submit" class="btn btn-primary" style="flex: 1;">
+                                    Save Changes
+                                </button>
+                                <button type="button" class="btn btn-secondary" onclick="navigateTo('#dashboard')">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        `);
+        
+        app.appendChild(node);
+        
+        qs('#profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = qs('#profileName').value;
+            const phone = qs('#profilePhone').value;
+            const address = qs('#profileAddress').value;
+            const newPassword = qs('#profileNewPassword').value;
+            const confirmPassword = qs('#profileConfirmPassword').value;
+            
+            if (newPassword && newPassword !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            // Update users array
+            const users = storageGet('users') || [];
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            
+            if (userIndex !== -1) {
+                users[userIndex].name = name;
+                users[userIndex].phone = phone;
+                users[userIndex].address = address;
+                
+                if (newPassword) {
+                    users[userIndex].password = newPassword;
+                }
+                
+                storageSet('users', users);
+            }
+            
+            // Update current user
+            currentUser.name = name;
+            currentUser.phone = phone;
+            currentUser.address = address;
+            storageSet('currentUser', currentUser);
+            
+            updateAuthUI();
+            alert('Profile updated successfully!');
+            navigateTo('#dashboard');
+        });
+    }
+    
+    function filterRequests(status) {
+        // Update filter buttons
+        qsa('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        // In a real app, this would filter the table
+        if (status !== 'all') {
+            const requests = storageGet('serviceRequests') || [];
+            const userRequests = requests.filter(req => req.userId === currentUser.id);
+            const filtered = userRequests.filter(r => r.status === status);
+            alert(`Showing ${filtered.length} ${status} requests`);
+        }
+    }
+    
+    // ========== INITIALIZATION ==========
+    window.addEventListener('load', () => {
+        ensureData();
+        updateAuthUI();
+        
+        // Setup navigation
+        qsa('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                qsa('.nav-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                navigateTo(link.getAttribute('href'));
+            });
+        });
+        
+        // Close modal on outside click
+        qs('#requestModal').addEventListener('click', (e) => {
+            if (e.target === qs('#requestModal')) {
+                closeModal();
+            }
+        });
+        
+        // Initialize router
+        router();
+        window.addEventListener('hashchange', router);
+    });
+    
+    // Make functions globally available
+    window.navigateTo = navigateTo;
+    window.showLoginForm = showLoginForm;
+    window.showSignupForm = showSignupForm;
+    window.logout = logout;
+    window.getLocation = getLocation;
+    window.viewRequestDetails = viewRequestDetails;
+    window.showEditProfile = showEditProfile;
+    window.filterRequests = filterRequests;
+    window.closeModal = closeModal;
+    </script>
+</body>
+</html>

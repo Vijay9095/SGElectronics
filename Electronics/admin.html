@@ -1,0 +1,2875 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SG ELECTRONICS Electronics - Admin Dashboard</title>
+    <meta name="description" content="Admin panel for SG ELECTRONICS Electronics">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔌</text></svg>">
+    <link rel="icon" href="WhatsApp Image.jpeg">
+    
+    <!-- Excel Export Library -->
+    <script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
+    
+    <style>
+    :root {
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent1: #3b82f6;
+      --accent2: #06b6d4;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: #d1d5db;
+      --glass: rgba(255,255,255,0.7);
+      --radius: 12px;
+      --purple: #862384;
+      --orange: #f55139;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html, body {
+      height: 100%;
+      font-family: 'Inter', 'Noto Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      line-height: 1.5;
+    }
+    
+    /* Navigation */
+    .main-nav {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #334155;
+      padding: 16px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .nav-logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .nav-logo span {
+      color: var(--orange);
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    
+    .nav-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    
+    .nav-link:hover {
+      background: #334155;
+      color: white;
+    }
+    
+    .nav-link.active {
+      background: var(--purple);
+      color: white;
+    }
+    
+    .auth-buttons {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    
+    .user-greeting {
+      color: white;
+      font-weight: 600;
+      margin-right: 12px;
+    }
+    
+    .logout-btn {
+      background: var(--danger);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    
+    /* Dashboard */
+    .dashboard {
+      padding: 48px;
+      min-height: calc(100vh - 200px);
+    }
+    
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    
+    .dashboard-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: white;
+    }
+    
+    .dashboard-subtitle {
+      color: #94a3b8;
+      margin-bottom: 32px;
+    }
+    
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    
+    .stat-card {
+      background: rgba(30, 41, 59, 0.7);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      border: 1px solid #334155;
+      backdrop-filter: blur(10px);
+    }
+    
+    .stat-number {
+      font-size: 48px;
+      font-weight: 700;
+      color: white;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    
+    .stat-label {
+      color: #94a3b8;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    /* Cards */
+    .card {
+      background: rgba(30, 41, 59, 0.7);
+      border-radius: var(--radius);
+      border: 1px solid #334155;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      margin-bottom: 24px;
+    }
+    
+    /* Tables */
+    .requests-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(30, 41, 59, 0.9);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    
+    .requests-table th {
+      background: #1e293b;
+      padding: 16px;
+      text-align: left;
+      font-weight: 600;
+      color: #94a3b8;
+      border-bottom: 1px solid #334155;
+    }
+    
+    .requests-table td {
+      padding: 16px;
+      border-bottom: 1px solid #334155;
+      color: #e2e8f0;
+    }
+    
+    .requests-table tr:hover {
+      background: rgba(51, 65, 85, 0.5);
+    }
+    
+    /* Status badges */
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    
+    .status-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    
+    .status-in-progress {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    
+    .status-completed {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    
+    .status-cancelled {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    
+    .status-assigned {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(90deg, var(--purple), var(--orange));
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(134, 35, 132, 0.4);
+    }
+    
+    .btn-secondary {
+      background: #334155;
+      color: white;
+      border: 1px solid #475569;
+    }
+    
+    .btn-secondary:hover {
+      background: #475569;
+    }
+    
+    .btn-danger {
+      background: linear-gradient(90deg, #dc2626, #ef4444);
+      color: white;
+      border: none;
+    }
+    
+    .btn-danger:hover {
+      background: linear-gradient(90deg, #b91c1c, #dc2626);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.4);
+    }
+    
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+    
+    /* Forms */
+    .form-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .form-group {
+      margin-bottom: 24px;
+    }
+    
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #e2e8f0;
+    }
+    
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: white;
+      font-size: 16px;
+      transition: border-color 0.2s;
+    }
+    
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(134, 35, 132, 0.2);
+    }
+    
+    /* Login Form */
+    .login-container {
+      max-width: 500px;
+      margin: 80px auto;
+      padding: 40px;
+      background: rgba(30, 41, 59, 0.9);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      border: 1px solid #334155;
+      backdrop-filter: blur(10px);
+    }
+    
+    .login-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-align: center;
+      color: white;
+    }
+    
+    .login-subtitle {
+      text-align: center;
+      color: #94a3b8;
+      margin-bottom: 32px;
+    }
+    
+    .tab-container {
+      display: flex;
+      margin-bottom: 32px;
+      border-bottom: 1px solid #475569;
+    }
+    
+    .tab-btn {
+      flex: 1;
+      padding: 16px;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s;
+    }
+    
+    .tab-btn:hover {
+      color: white;
+    }
+    
+    .tab-btn.active {
+      color: white;
+      border-bottom: 3px solid var(--purple);
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .modal.active {
+      display: flex;
+    }
+    
+    .modal-content {
+      background: rgba(30, 41, 59, 0.95);
+      border-radius: var(--radius);
+      padding: 32px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      border: 1px solid #475569;
+      backdrop-filter: blur(10px);
+    }
+    
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    
+    .modal-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: white;
+    }
+    
+    .modal-close {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 24px;
+      cursor: pointer;
+      padding: 0;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+    }
+    
+    .modal-close:hover {
+      background: #475569;
+      color: white;
+    }
+    
+    /* User List */
+    .user-list {
+      display: grid;
+      gap: 12px;
+    }
+    
+    .user-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      background: rgba(51, 65, 85, 0.5);
+      border-radius: 8px;
+      border: 1px solid #475569;
+      transition: all 0.2s;
+    }
+    
+    .user-item.selected {
+      background: rgba(134, 35, 132, 0.2);
+      border-color: var(--purple);
+    }
+    
+    .user-info h4 {
+      color: white;
+      margin-bottom: 4px;
+    }
+    
+    .user-info p {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+    
+    .user-role {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .role-admin { background: #fee2e2; color: #991b1b; }
+    .role-technician { background: #fef3c7; color: #92400e; }
+    .role-customer { background: #d1fae5; color: #065f46; }
+    
+    /* Selection checkbox */
+    .user-checkbox {
+      accent-color: var(--purple);
+      cursor: pointer;
+      width: 16px;
+      height: 16px;
+    }
+    
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .main-nav {
+        padding: 16px 24px;
+        flex-direction: column;
+        gap: 16px;
+      }
+      
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .dashboard {
+        padding: 24px;
+      }
+      
+      .dashboard-header {
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .requests-table {
+        display: block;
+        overflow-x: auto;
+      }
+      
+      .login-container {
+        margin: 40px auto;
+        padding: 24px;
+      }
+      
+      .user-item {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+    }
+    
+    /* Utility Classes */
+    .hidden {
+      display: none !important;
+    }
+    
+    .text-center {
+      text-align: center;
+    }
+    
+    .mt-4 { margin-top: 24px; }
+    .mb-4 { margin-bottom: 24px; }
+    .mt-8 { margin-top: 32px; }
+    .mb-8 { margin-bottom: 32px; }
+    .p-4 { padding: 24px; }
+    
+    /* Animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-fade-in {
+      animation: fadeIn 0.6s ease-out;
+    }
+    
+    /* Alert Messages */
+    .alert {
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .alert-success {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid #10b981;
+      color: #10b981;
+    }
+    
+    .alert-error {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid #ef4444;
+      color: #ef4444;
+    }
+    
+    /* Admin Registration */
+    .admin-form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .admin-code {
+      font-family: monospace;
+      background: rgba(134, 35, 132, 0.1);
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--purple);
+      color: var(--purple);
+      font-weight: bold;
+      text-align: center;
+      margin: 16px 0;
+    }
+    
+    /* Filter buttons */
+    .filter-btn {
+      padding: 8px 16px;
+      background: #334155;
+      color: #cbd5e1;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .filter-btn:hover {
+      background: #475569;
+    }
+    
+    .filter-btn.active {
+      background: var(--purple);
+      color: white;
+    }
+    
+    /* Bulk actions */
+    .bulk-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <a href="#" class="nav-logo">SG ELECTRONICS<span>Admin</span></a>
+        <div class="nav-links">
+            <a href="#dashboard" class="nav-link active hidden" id="dashboardLink">Dashboard</a>
+            <a href="#requests" class="nav-link hidden" id="requestsLink">Service Requests</a>
+            <a href="#users" class="nav-link hidden" id="usersLink">Users</a>
+            <a href="#reports" class="nav-link hidden" id="reportsLink">Reports</a>
+            <div class="auth-buttons" id="authButtons">
+                <button class="btn btn-secondary" onclick="showLoginForm()">Login</button>
+                <button class="btn btn-primary" onclick="showSignupForm()">Register</button>
+            </div>
+            <div id="userGreeting" class="hidden">
+                <span class="user-greeting" id="userName">Admin</span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main App Container -->
+    <div id="app" class="animate-fade-in">
+        <!-- Content will be loaded here -->
+    </div>
+
+    <!-- Assign Modal -->
+    <div id="assignModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Assign Request</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="assignModalContent">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- View Modal -->
+    <div id="viewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Request Details</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="viewModalContent">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // ========== UTILITY FUNCTIONS ==========
+    function qs(selector, context = document) { return context.querySelector(selector); }
+    function qsa(selector, context = document) { return Array.from((context || document).querySelectorAll(selector)); }
+    function el(html) { const tmp = document.createElement('div'); tmp.innerHTML = html.trim(); return tmp.firstChild; }
+    function uid(prefix = 'id') { return prefix + '_' + Math.random().toString(36).slice(2, 9); }
+    
+    function storageGet(key) { 
+        try {
+            const item = localStorage.getItem(key);
+            return item ? JSON.parse(item) : null;
+        } catch(e) {
+            return null;
+        }
+    }
+    
+    function storageSet(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+    
+    function escapeHtml(s) { 
+        if (s == null) return '';
+        return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+    
+    // ========== ADMIN AUTHENTICATION ==========
+    // Admin registration code (in real app, this should be more secure)
+    const ADMIN_REGISTRATION_CODE = "VICKY2025ADMIN";
+    
+    
+    let currentAdmin = storageGet('currentAdmin');
+    
+    function updateAuthUI() {
+        const authButtons = qs('#authButtons');
+        const userGreeting = qs('#userGreeting');
+        const userName = qs('#userName');
+        const navLinks = qsa('.nav-link');
+        
+        if (currentAdmin) {
+            authButtons.classList.add('hidden');
+            userGreeting.classList.remove('hidden');
+            userName.textContent = currentAdmin.name;
+            
+            // Show navigation links
+            navLinks.forEach(link => link.classList.remove('hidden'));
+        } else {
+            authButtons.classList.remove('hidden');
+            userGreeting.classList.add('hidden');
+            
+            // Hide navigation links
+            navLinks.forEach(link => link.classList.add('hidden'));
+        }
+    }
+    
+    function showLoginForm() {
+        const app = qs('#app');
+        app.innerHTML = '';
+        
+        const node = el(`
+            <div class="login-container">
+                <h2 class="login-title">Admin Portal</h2>
+                <p class="login-subtitle">Access the admin dashboard</p>
+                
+                <div class="tab-container">
+                    <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                    <button class="tab-btn" onclick="switchTab('register')">Register</button>
+                </div>
+                
+                <!-- Login Form -->
+                <div id="loginTab" class="tab-content active">
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" id="loginEmail" required 
+                                   placeholder="admin@sgelectronics.in">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-input" id="loginPassword" required 
+                                   placeholder="Enter your password">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 24px;">
+                            Sign In
+                        </button>
+                    </form>
+                    
+                    <div class="text-center mt-4">
+                        <p style="color: #94a3b8;">Demo Admin: admin@sgelectronics.in / admin123</p>
+                        <p style="color: #94a3b8; font-size: 14px; margin-top: 8px;">
+                            Forgot password? Contact system administrator.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Register Form -->
+                <div id="registerTab" class="tab-content">
+                    <form id="registerForm">
+                        <div class="alert alert-success">
+                            <strong>Note:</strong> Admin registration requires special authorization.
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-input" id="registerName" required 
+                                   placeholder="Enter your full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" class="form-input" id="registerEmail" required 
+                                   placeholder="admin@yourdomain.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-input" id="registerPhone" 
+                                   placeholder="+91 9876543210">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Password *</label>
+                            <input type="password" class="form-input" id="registerPassword" required 
+                                   placeholder="Create a strong password">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Confirm Password *</label>
+                            <input type="password" class="form-input" id="registerConfirmPassword" required 
+                                   placeholder="Confirm your password">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Admin Registration Code *</label>
+                            <input type="text" class="form-input" id="registerCode" required 
+                                   placeholder="Enter admin registration code">
+                            <p style="font-size: 12px; color: #94a3b8; margin-top: 4px;">
+                                Contact existing admin to get registration code
+                            </p>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 24px;">
+                            Create Admin Account
+                        </button>
+                    </form>
+                    
+                    <div class="text-center mt-4">
+                        <p style="color: #94a3b8;">Already have an account? 
+                            <a href="javascript:void(0)" onclick="switchTab('login')" 
+                               style="color: var(--purple); font-weight: 600;">Login here</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        `);
+        
+        app.appendChild(node);
+        
+        // Setup login form
+        qs('#loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = qs('#loginEmail').value;
+            const password = qs('#loginPassword').value;
+            
+            const users = storageGet('users') || [];
+            const admin = users.find(u => u.email === email && u.password === password && u.role === 'admin');
+            
+            if (admin) {
+                currentAdmin = admin;
+                storageSet('currentAdmin', admin);
+                updateAuthUI();
+                
+                // Show success message
+                showAlert(`Welcome back, ${admin.name}!`, 'success');
+                setTimeout(() => {
+                    renderDashboard();
+                }, 1500);
+            } else {
+                showAlert('Invalid credentials! Please check email and password.', 'error');
+            }
+        });
+        
+        // Setup register form
+        qs('#registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = qs('#registerName').value;
+            const email = qs('#registerEmail').value;
+            const phone = qs('#registerPhone').value;
+            const password = qs('#registerPassword').value;
+            const confirmPassword = qs('#registerConfirmPassword').value;
+            const code = qs('#registerCode').value;
+            
+            // Validation
+            if (password !== confirmPassword) {
+                showAlert('Passwords do not match!', 'error');
+                return;
+            }
+            
+            if (code !== ADMIN_REGISTRATION_CODE) {
+                showAlert('Invalid admin registration code!', 'error');
+                return;
+            }
+            
+            const users = storageGet('users') || [];
+            
+            // Check if email already exists
+            if (users.some(u => u.email === email)) {
+                showAlert('An account with this email already exists!', 'error');
+                return;
+            }
+            
+            // Create new admin
+            const newAdmin = {
+                id: uid('admin'),
+                name: name,
+                email: email,
+                phone: phone || '',
+                password: password,
+                role: 'admin',
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newAdmin);
+            storageSet('users', users);
+            
+            currentAdmin = newAdmin;
+            storageSet('currentAdmin', newAdmin);
+            updateAuthUI();
+            
+            // Show success and redirect
+            showAlert('Admin account created successfully!', 'success');
+            setTimeout(() => {
+                renderDashboard();
+            }, 1500);
+        });
+    }
+    
+    function showSignupForm() {
+        showLoginForm();
+        switchTab('register');
+    }
+    
+    function switchTab(tabName) {
+        // Update tab buttons
+        qsa('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        qs(`[onclick="switchTab('${tabName}')"]`).classList.add('active');
+        
+        // Update tab content
+        qsa('.tab-content').forEach(content => content.classList.remove('active'));
+        qs(`#${tabName}Tab`).classList.add('active');
+    }
+    
+    function showAlert(message, type = 'success') {
+        // Remove existing alerts
+        qsa('.alert').forEach(alert => alert.remove());
+        
+        const alertEl = el(`
+            <div class="alert alert-${type}">
+                ${type === 'success' ? '✅' : '❌'} ${message}
+            </div>
+        `);
+        
+        const loginContainer = qs('.login-container');
+        if (loginContainer) {
+            loginContainer.insertBefore(alertEl, loginContainer.firstChild.nextSibling);
+        }
+        
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+            if (alertEl.parentNode) {
+                alertEl.remove();
+            }
+        }, 5000);
+    }
+    
+    function logout() {
+        if (confirm('Are you sure you want to logout?')) {
+            currentAdmin = null;
+            storageSet('currentAdmin', null);
+            updateAuthUI();
+            showLoginForm();
+        }
+    }
+    
+    function checkAuth() {
+        if (!currentAdmin) {
+            showLoginForm();
+            return false;
+        }
+        return true;
+    }
+    
+    // ========== DATA MANAGEMENT ==========
+    function ensureData() {
+        if (!storageGet('serviceRequests')) {
+            // Initialize with some sample data if empty
+            storageSet('serviceRequests', [
+                {
+                    id: uid('req'),
+                    userId: 'cust_1',
+                    customerName: 'Rajesh Kumar',
+                    contactNumber: '+91 9876543210',
+                    email: 'customer@sgelectronics.in',
+                    category: 'Washing Machine',
+                    brand: 'Samsung',
+                    model: 'WW80J5555MW',
+                    serviceType: 'repair',
+                    location: 'Delhi, India',
+                    description: 'Not spinning properly, making noise',
+                    preferredTime: '2025-12-10T10:00',
+                    status: 'assigned',
+                    assignedTo: 'tech_1',
+                    assignedName: 'John Technician',
+                    createdAt: '2025-12-08T10:30:00Z',
+                    updatedAt: '2025-12-08T11:45:00Z'
+                },
+                {
+                    id: uid('req'),
+                    userId: 'cust_2',
+                    customerName: 'Priya Sharma',
+                    contactNumber: '+91 8765432109',
+                    email: 'priya@example.com',
+                    category: 'AC',
+                    brand: 'LG',
+                    model: 'AS-Q18JUXZA',
+                    serviceType: 'maintenance',
+                    location: 'Noida, UP',
+                    description: 'Annual maintenance service required',
+                    preferredTime: '2025-12-11T14:00',
+                    status: 'in-progress',
+                    assignedTo: 'tech_2',
+                    assignedName: 'Michael Engineer',
+                    createdAt: '2025-12-07T09:15:00Z',
+                    updatedAt: '2025-12-08T10:20:00Z'
+                },
+                {
+                    id: uid('req'),
+                    userId: 'cust_3',
+                    customerName: 'Amit Patel',
+                    contactNumber: '+91 7654321098',
+                    email: 'amit@example.com',
+                    category: 'Refrigerator',
+                    brand: 'Whirlpool',
+                    model: 'FP 263D PROTTON ROY',
+                    serviceType: 'repair',
+                    location: 'Gurgaon, Haryana',
+                    description: 'Not cooling properly',
+                    preferredTime: '2025-12-09T11:00',
+                    status: 'pending',
+                    assignedTo: null,
+                    assignedName: null,
+                    createdAt: '2025-12-08T15:45:00Z',
+                    updatedAt: '2025-12-08T15:45:00Z'
+                }
+            ]);
+        }
+        
+        if (!storageGet('users')) {
+            // Add default admin if no users exist
+            storageSet('users', [
+                { 
+                    id: 'admin_1',
+                    email: 'admin@sgelectronics.in', 
+                    password: 'admin123', 
+                    role: 'admin', 
+                    name: 'Admin User',
+                    phone: '+91 9999999999',
+                    address: 'Delhi HQ',
+                    createdAt: '2025-01-01T00:00:00Z'
+                },
+                { 
+                    id: 'tech_1', 
+                    email: 'tech@sgelectronics.in', 
+                    password: 'tech123', 
+                    role: 'technician', 
+                    name: 'John Technician',
+                    phone: '+91 8888888888',
+                    address: 'Delhi',
+                    specialization: ['Washing Machine', 'Refrigerator'],
+                    createdAt: '2025-01-15T00:00:00Z'
+                },
+                { 
+                    id: 'cust_1', 
+                    email: 'customer@sgelectronics.in', 
+                    password: 'customer123', 
+                    role: 'customer', 
+                    name: 'Rajesh Kumar',
+                    phone: '+91 9876543210',
+                    address: 'Delhi, India',
+                    createdAt: '2025-03-01T00:00:00Z'
+                }
+            ]);
+        }
+        
+        // Ensure current admin is set if logged in
+        if (!currentAdmin && storageGet('currentAdmin')) {
+            currentAdmin = storageGet('currentAdmin');
+        }
+    }
+    
+    // ========== MODAL FUNCTIONS ==========
+    function openModal(modalId) {
+        qs(`#${modalId}`).classList.add('active');
+    }
+    
+    function closeModal() {
+        qsa('.modal').forEach(modal => modal.classList.remove('active'));
+    }
+    
+    // ========== USER MANAGEMENT FUNCTIONS ==========
+    
+    function deleteUser(userId, userName) {
+        if (!confirm(`Are you sure you want to delete user "${userName}"? This action cannot be undone!`)) {
+            return;
+        }
+        
+        if (userId === currentAdmin.id) {
+            alert('You cannot delete your own account!');
+            return;
+        }
+        
+        // Check if user has any active service requests
+        const requests = storageGet('serviceRequests') || [];
+        const userRequests = requests.filter(r => r.userId === userId);
+        
+        if (userRequests.length > 0) {
+            if (!confirm(`This user has ${userRequests.length} service request(s).\n\nDelete all their requests too?`)) {
+                return;
+            }
+            
+            // Remove user's requests
+            const filteredRequests = requests.filter(r => r.userId !== userId);
+            storageSet('serviceRequests', filteredRequests);
+        }
+        
+        // Remove user
+        const users = storageGet('users') || [];
+        const updatedUsers = users.filter(u => u.id !== userId);
+        storageSet('users', updatedUsers);
+        
+        // Remove from selected users if present
+        if (window.selectedUsers) {
+            window.selectedUsers.delete(userId);
+        }
+        
+        // Show success message
+        alert(`User "${userName}" deleted successfully!`);
+        
+        // Refresh the view
+        viewAllUsers();
+    }
+    
+    function selectAllUsers() {
+        const users = storageGet('users') || [];
+        window.selectedUsers = new Set(users.map(u => u.id));
+        
+        // Update checkboxes
+        qsa('.user-checkbox').forEach(checkbox => {
+            checkbox.checked = true;
+        });
+        
+        updateSelectedCount();
+    }
+    
+    function deselectAllUsers() {
+        window.selectedUsers = new Set();
+        
+        // Update checkboxes
+        qsa('.user-checkbox').forEach(checkbox => {
+            checkbox.checked = false;
+        });
+        
+        updateSelectedCount();
+    }
+    
+    function toggleUserSelection(userId) {
+        if (!window.selectedUsers) window.selectedUsers = new Set();
+        
+        const checkbox = qs(`.user-checkbox[data-user-id="${userId}"]`);
+        if (checkbox) {
+            if (checkbox.checked) {
+                window.selectedUsers.add(userId);
+            } else {
+                window.selectedUsers.delete(userId);
+            }
+            
+            // Update UI
+            const userItem = qs(`#user-${userId}`);
+            if (userItem) {
+                if (checkbox.checked) {
+                    userItem.classList.add('selected');
+                } else {
+                    userItem.classList.remove('selected');
+                }
+            }
+        }
+        
+        updateSelectedCount();
+    }
+    
+    function updateSelectedCount() {
+        const count = window.selectedUsers ? window.selectedUsers.size : 0;
+        // Update counter display if exists
+        const counter = qs('#selectedCount');
+        if (counter) {
+            counter.textContent = `${count} selected`;
+        }
+    }
+    
+    function deleteSelectedUsers() {
+        if (!window.selectedUsers || window.selectedUsers.size === 0) {
+            alert('Please select at least one user to delete.');
+            return;
+        }
+        
+        if (!confirm(`Are you sure you want to delete ${window.selectedUsers.size} selected user(s)? This action cannot be undone!`)) {
+            return;
+        }
+        
+        const users = storageGet('users') || [];
+        const requests = storageGet('serviceRequests') || [];
+        
+        let deletedCount = 0;
+        let deletedRequests = 0;
+        let skippedCurrentUser = false;
+        
+        // Filter out selected users
+        const updatedUsers = users.filter(user => {
+            if (window.selectedUsers.has(user.id)) {
+                // Check if current user is trying to delete themselves
+                if (user.id === currentAdmin.id) {
+                    skippedCurrentUser = true;
+                    return true;
+                }
+                
+                deletedCount++;
+                
+                // Remove user's service requests
+                const userRequestCount = requests.filter(r => r.userId === user.id).length;
+                deletedRequests += userRequestCount;
+                
+                return false;
+            }
+            return true;
+        });
+        
+        // Filter out requests of deleted users
+        const updatedRequests = requests.filter(request => {
+            return !window.selectedUsers.has(request.userId);
+        });
+        
+        // Save updated data
+        storageSet('users', updatedUsers);
+        storageSet('serviceRequests', updatedRequests);
+        
+        // Clear selection
+        window.selectedUsers = new Set();
+        
+        // Show success message
+        let message = `Successfully deleted ${deletedCount} user(s)`;
+        if (deletedRequests > 0) {
+            message += ` and ${deletedRequests} associated service request(s)`;
+        }
+        if (skippedCurrentUser) {
+            message += "\n\nNote: Your own account was skipped for deletion.";
+        }
+        alert(message);
+        
+        // Refresh view
+        viewAllUsers();
+    }
+    
+    // ========== EXCEL EXPORT FUNCTIONS ==========
+    
+    function exportUsersToExcel() {
+        const users = storageGet('users') || [];
+        
+        if (users.length === 0) {
+            alert('No users to export!');
+            return;
+        }
+        
+        // Prepare data for Excel
+        const excelData = users.map(user => ({
+            'ID': user.id,
+            'Name': user.name,
+            'Email': user.email,
+            'Phone': user.phone || 'N/A',
+            'Role': user.role,
+            'Address': user.address || 'N/A',
+            'Specialization': user.specialization ? user.specialization.join(', ') : 'N/A',
+            'Created Date': new Date(user.createdAt || new Date()).toLocaleDateString(),
+            'Created By': user.createdBy || 'System'
+        }));
+        
+        // Create worksheet
+        const worksheet = XLSX.utils.json_to_sheet(excelData);
+        
+        // Set column widths
+        const wscols = [
+            {wch: 10}, // ID
+            {wch: 20}, // Name
+            {wch: 25}, // Email
+            {wch: 15}, // Phone
+            {wch: 12}, // Role
+            {wch: 30}, // Address
+            {wch: 30}, // Specialization
+            {wch: 12}, // Created Date
+            {wch: 15}  // Created By
+        ];
+        worksheet['!cols'] = wscols;
+        
+        // Create workbook
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Users');
+        
+        // Generate filename with timestamp
+        const timestamp = new Date().toISOString().split('T')[0];
+        const filename = `SG_Electronics_Users_${timestamp}.xlsx`;
+        
+        // Export to Excel
+        XLSX.writeFile(workbook, filename);
+        
+        alert(`Exported ${users.length} users to ${filename}`);
+    }
+    
+    function exportRequestsToExcel() {
+        const requests = storageGet('serviceRequests') || [];
+        
+        if (requests.length === 0) {
+            alert('No service requests to export!');
+            return;
+        }
+        
+        // Prepare data for Excel
+        const excelData = requests.map(req => ({
+            'Request ID': `#${req.id.slice(-6)}`,
+            'Customer Name': req.customerName,
+            'Customer Email': req.email,
+            'Customer Phone': req.contactNumber,
+            'Appliance Category': req.category,
+            'Brand': req.brand,
+            'Model': req.model || 'N/A',
+            'Service Type': req.serviceType,
+            'Location': req.location,
+            'Status': req.status || 'pending',
+            'Assigned Technician': req.assignedName || 'Unassigned',
+            'Description': req.description,
+            'Preferred Time': req.preferredTime ? new Date(req.preferredTime).toLocaleString() : 'N/A',
+            'Created Date': new Date(req.createdAt).toLocaleDateString(),
+            'Last Updated': new Date(req.updatedAt).toLocaleDateString()
+        }));
+        
+        // Create worksheet
+        const worksheet = XLSX.utils.json_to_sheet(excelData);
+        
+        // Set column widths
+        const wscols = [
+            {wch: 12}, // Request ID
+            {wch: 20}, // Customer Name
+            {wch: 25}, // Customer Email
+            {wch: 15}, // Customer Phone
+            {wch: 15}, // Appliance Category
+            {wch: 15}, // Brand
+            {wch: 15}, // Model
+            {wch: 12}, // Service Type
+            {wch: 20}, // Location
+            {wch: 12}, // Status
+            {wch: 20}, // Assigned Technician
+            {wch: 40}, // Description
+            {wch: 20}, // Preferred Time
+            {wch: 12}, // Created Date
+            {wch: 12}  // Last Updated
+        ];
+        worksheet['!cols'] = wscols;
+        
+        // Create workbook
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Service Requests');
+        
+        // Generate filename with timestamp
+        const timestamp = new Date().toISOString().split('T')[0];
+        const filename = `SG_Electronics_Requests_${timestamp}.xlsx`;
+        
+        // Export to Excel
+        XLSX.writeFile(workbook, filename);
+        
+        alert(`Exported ${requests.length} service requests to ${filename}`);
+    }
+    
+    // ========== RENDER FUNCTIONS ==========
+    
+    function renderDashboard() {
+        if (!checkAuth()) return;
+        
+        const app = qs('#app');
+        app.innerHTML = '';
+        
+        const requests = storageGet('serviceRequests') || [];
+        const users = storageGet('users') || [];
+        
+        const stats = {
+            totalRequests: requests.length,
+            pendingRequests: requests.filter(r => r.status === 'pending').length,
+            inProgressRequests: requests.filter(r => r.status === 'in-progress').length,
+            completedRequests: requests.filter(r => r.status === 'completed').length,
+            totalUsers: users.length,
+            technicians: users.filter(u => u.role === 'technician').length,
+            customers: users.filter(u => u.role === 'customer').length,
+            admins: users.filter(u => u.role === 'admin').length
+        };
+        
+        const recentRequests = [...requests]
+            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+            .slice(0, 10);
+        
+        const node = el(`
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <div>
+                        <h1 class="dashboard-title">Admin Dashboard</h1>
+                        <p class="dashboard-subtitle">Welcome back, ${currentAdmin.name}</p>
+                        <p style="color: #94a3b8; font-size: 14px;">
+                            Logged in as: ${currentAdmin.email} | Role: Admin
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 12px;">
+                        <button class="btn btn-primary" onclick="refreshData()">
+                            ↻ Refresh
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="card mb-8">
+                    <h3 style="color: white; margin-bottom: 16px;">Quick Actions</h3>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <button class="btn btn-secondary" onclick="addNewTechnician()">
+                            👨‍🔧 Add Technician
+                        </button>
+                        <button class="btn btn-secondary" onclick="manageAdmins()">
+                            👥 Manage Admins
+                        </button>
+                        <button class="btn btn-secondary" onclick="viewReports()">
+                            📊 Generate Reports
+                        </button>
+                        <button class="btn btn-secondary" onclick="showSystemInfo()">
+                            ⚙️ System Info
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">${stats.totalRequests}</div>
+                        <div class="stat-label">Total Requests</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${stats.pendingRequests}</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${stats.inProgressRequests}</div>
+                        <div class="stat-label">In Progress</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${stats.completedRequests}</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${stats.totalUsers}</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${stats.admins}</div>
+                        <div class="stat-label">Admins</div>
+                    </div>
+                </div>
+                
+                <!-- Recent Requests -->
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="color: white;">Recent Service Requests</h3>
+                        <button class="btn btn-secondary" onclick="viewAllRequests()">
+                            View All
+                        </button>
+                    </div>
+                    
+                    ${recentRequests.length === 0 ? 
+                        '<p class="text-center" style="color: #94a3b8; padding: 40px;">No service requests yet.</p>' : 
+                        `
+                        <div style="overflow-x: auto;">
+                            <table class="requests-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Customer</th>
+                                        <th>Appliance</th>
+                                        <th>Technician</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${recentRequests.map(req => `
+                                        <tr>
+                                            <td>#${req.id.slice(-6)}</td>
+                                            <td>${escapeHtml(req.customerName)}</td>
+                                            <td>${escapeHtml(req.brand)} ${escapeHtml(req.category)}</td>
+                                            <td>${req.assignedName ? escapeHtml(req.assignedName) : 'Unassigned'}</td>
+                                            <td><span class="status-badge status-${req.status || 'pending'}">${escapeHtml(req.status || 'Pending')}</span></td>
+                                            <td>${new Date(req.createdAt).toLocaleDateString()}</td>
+                                            <td>
+                                                <div style="display: flex; gap: 8px;">
+                                                    <button class="btn btn-small" onclick="viewRequest('${req.id}')">View</button>
+                                                    <button class="btn btn-small btn-primary" onclick="showAssignModal('${req.id}')">Assign</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                        `
+                    }
+                </div>
+                
+                <!-- Admin Tools -->
+                <div class="card mt-8">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="color: white;">Admin Tools</h3>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
+                        <div style="background: rgba(51, 65, 85, 0.5); padding: 20px; border-radius: 8px; border: 1px solid #475569;">
+                            <h4 style="color: white; margin-bottom: 8px;">📊 System Statistics</h4>
+                            <p style="color: #94a3b8; font-size: 14px;">View detailed analytics and reports</p>
+                            <button class="btn btn-secondary btn-small mt-4" onclick="viewReports()">
+                                View Reports
+                            </button>
+                        </div>
+                        
+                        <div style="background: rgba(51, 65, 85, 0.5); padding: 20px; border-radius: 8px; border: 1px solid #475569;">
+                            <h4 style="color: white; margin-bottom: 8px;">👥 User Management</h4>
+                            <p style="color: #94a3b8; font-size: 14px;">Manage admins, technicians, and customers</p>
+                            <button class="btn btn-secondary btn-small mt-4" onclick="viewAllUsers()">
+                                Manage Users
+                            </button>
+                        </div>
+                        
+                        <div style="background: rgba(51, 65, 85, 0.5); padding: 20px; border-radius: 8px; border: 1px solid #475569;">
+                            <h4 style="color: white; margin-bottom: 8px;">🔧 System Settings</h4>
+                            <p style="color: #94a3b8; font-size: 14px;">Configure system preferences</p>
+                            <button class="btn btn-secondary btn-small mt-4" onclick="showSystemInfo()">
+                                Settings
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `);
+        
+        app.appendChild(node);
+    }
+    
+    // ========== USER MANAGEMENT VIEW ==========
+    
+    function viewAllUsers() {
+        if (!checkAuth()) return;
+        
+        const app = qs('#app');
+        app.innerHTML = '';
+        
+        const users = storageGet('users') || [];
+        
+        const node = el(`
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">All Users</h1>
+                    <div style="display: flex; gap: 12px;">
+                        <button class="btn btn-secondary" onclick="renderDashboard()">
+                            ← Back to Dashboard
+                        </button>
+                        <button class="btn btn-primary" onclick="exportUsersToExcel()">
+                            📥 Export to Excel
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- User Stats -->
+                <div class="stats-grid mb-8">
+                    <div class="stat-card">
+                        <div class="stat-number">${users.length}</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${users.filter(u => u.role === 'admin').length}</div>
+                        <div class="stat-label">Admins</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${users.filter(u => u.role === 'technician').length}</div>
+                        <div class="stat-label">Technicians</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${users.filter(u => u.role === 'customer').length}</div>
+                        <div class="stat-label">Customers</div>
+                    </div>
+                </div>
+                
+                <!-- Bulk Actions -->
+                <div class="card mb-4">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h4 style="color: white; margin-bottom: 12px;">Bulk Actions</h4>
+                        <span id="selectedCount" style="color: #94a3b8; font-size: 14px;">0 selected</span>
+                    </div>
+                    <div class="bulk-actions">
+                        <button class="btn btn-secondary" onclick="selectAllUsers()">
+                            Select All
+                        </button>
+                        <button class="btn btn-secondary" onclick="deselectAllUsers()">
+                            Deselect All
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteSelectedUsers()">
+                            🗑️ Delete Selected
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Users List -->
+                <div class="card">
+                    <div class="user-list" id="usersList">
+                        ${users.map(user => `
+                            <div class="user-item" id="user-${user.id}">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <input type="checkbox" class="user-checkbox" data-user-id="${user.id}" 
+                                           onchange="toggleUserSelection('${user.id}')" style="width: 16px; height: 16px;">
+                                    <div class="user-info">
+                                        <h4>${escapeHtml(user.name)}</h4>
+                                        <p>${escapeHtml(user.email)} • ${escapeHtml(user.phone || 'N/A')}</p>
+                                        <p style="font-size: 12px; color: #94a3b8;">
+                                            Joined: ${new Date(user.createdAt || new Date()).toLocaleDateString()}
+                                            • ID: ${user.id.slice(0, 8)}...
+                                        </p>
+                                    </div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <span class="user-role role-${user.role}">${user.role}</span>
+                                    ${user.role === 'customer' ? 
+                                        `<button class="btn btn-small" onclick="viewUserRequests('${user.id}')">View Requests</button>` : 
+                                        ''
+                                    }
+                                    ${user.id !== currentAdmin.id ? 
+                                        `<button class="btn btn-small btn-danger" onclick="deleteUser('${user.id}', '${escapeHtml(user.name)}')">Delete</button>` : 
+                                        '<span style="color: #94a3b8; font-size: 12px;">Current User</span>'
+                                    }
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+        `);
+        
+        app.appendChild(node);
+        window.selectedUsers = new Set();
+    }
+    
+    // ========== SERVICE REQUESTS VIEW ==========
+    
+    function viewAllRequests() {
+        if (!checkAuth()) return;
+        
+        const app = qs('#app');
+        app.innerHTML = '';
+        
+        const requests = storageGet('serviceRequests') || [];
+        
+        const node = el(`
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">All Service Requests</h1>
+                    <div style="display: flex; gap: 12px;">
+                        <button class="btn btn-secondary" onclick="renderDashboard()">
+                            ← Back to Dashboard
+                        </button>
+                        <button class="btn btn-primary" onclick="exportRequestsToExcel()">
+                            📥 Export to Excel
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Filters -->
+                <div class="card mb-4">
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <button class="filter-btn active" onclick="filterRequests('all')">All</button>
+                        <button class="filter-btn" onclick="filterRequests('pending')">Pending</button>
+                        <button class="filter-btn" onclick="filterRequests('assigned')">Assigned</button>
+                        <button class="filter-btn" onclick="filterRequests('in-progress')">In Progress</button>
+                        <button class="filter-btn" onclick="filterRequests('completed')">Completed</button>
+                        <button class="filter-btn" onclick="filterRequests('cancelled')">Cancelled</button>
+                    </div>
+                </div>
+                
+                <!-- Requests Table -->
+                <div class="card">
+                    ${requests.length === 0 ? 
+                        '<p class="text-center" style="color: #94a3b8; padding: 40px;">No service requests found.</p>' : 
+                        `
+                        <div style="overflow-x: auto;">
+                            <table class="requests-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Customer</th>
+                                        <th>Contact</th>
+                                        <th>Appliance</th>
+                                        <th>Service Type</th>
+                                        <th>Technician</th>
+                                        <th>Status</th>
+                                        <th>Created</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${requests.map(req => `
+                                        <tr>
+                                            <td>#${req.id.slice(-6)}</td>
+                                            <td>${escapeHtml(req.customerName)}</td>
+                                            <td>${escapeHtml(req.contactNumber)}</td>
+                                            <td>${escapeHtml(req.brand)} ${escapeHtml(req.category)}</td>
+                                            <td>${escapeHtml(req.serviceType)}</td>
+                                            <td>${req.assignedName ? escapeHtml(req.assignedName) : 'Unassigned'}</td>
+                                            <td><span class="status-badge status-${req.status || 'pending'}">${escapeHtml(req.status || 'Pending')}</span></td>
+                                            <td>${new Date(req.createdAt).toLocaleDateString()}</td>
+                                            <td>
+                                                <div style="display: flex; gap: 8px;">
+                                                    <button class="btn btn-small" onclick="viewRequest('${req.id}')">View</button>
+                                                    <button class="btn btn-small btn-primary" onclick="showAssignModal('${req.id}')">Assign</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                        `
+                    }
+                </div>
+            </div>
+        `);
+        
+        app.appendChild(node);
+    }
+    
+    // ========== ADMIN MANAGEMENT FUNCTIONS ==========
+    
+    function manageAdmins() {
+        if (!checkAuth()) return;
+        
+        const app = qs('#app');
+        app.innerHTML = '';
+        
+        const users = storageGet('users') || [];
+        const admins = users.filter(u => u.role === 'admin');
+        
+        const node = el(`
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">Admin Management</h1>
+                    <div style="display: flex; gap: 12px;">
+                        <button class="btn btn-secondary" onclick="renderDashboard()">
+                            ← Back to Dashboard
+                        </button>
+                        <button class="btn btn-primary" onclick="showAddAdminForm()">
+                            + Add New Admin
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card mb-8">
+                    <h3 style="color: white; margin-bottom: 16px;">Admin Registration Code</h3>
+                    <p style="color: #94a3b8; margin-bottom: 12px;">
+                        Share this code with authorized personnel to allow them to register as admin:
+                    </p>
+                    <div class="admin-code">${ADMIN_REGISTRATION_CODE}</div>
+                    <p style="color: #94a3b8; font-size: 14px; margin-top: 8px;">
+                        This code is required during admin registration.
+                    </p>
+                </div>
+                
+                <!-- Admin List -->
+                <div class="card">
+                    <h3 style="color: white; margin-bottom: 20px;">Administrators (${admins.length})</h3>
+                    
+                    ${admins.length === 0 ? 
+                        '<p class="text-center" style="color: #94a3b8; padding: 40px;">No administrators found.</p>' : 
+                        `
+                        <div class="user-list">
+                            ${admins.map(admin => `
+                                <div class="user-item">
+                                    <div class="user-info">
+                                        <h4>${escapeHtml(admin.name)}</h4>
+                                        <p>${escapeHtml(admin.email)} • ${escapeHtml(admin.phone || 'No phone')}</p>
+                                        <p style="font-size: 12px; color: #94a3b8;">
+                                            Joined: ${new Date(admin.createdAt).toLocaleDateString()}
+                                            ${admin.id === currentAdmin.id ? ' • (Current User)' : ''}
+                                        </p>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <span class="user-role role-admin">Admin</span>
+                                        ${admin.id !== currentAdmin.id ? 
+                                            `<button class="btn btn-small btn-danger" onclick="removeAdmin('${admin.id}')">Remove</button>` : 
+                                            '<span style="color: #94a3b8; font-size: 12px;">Current</span>'
+                                        }
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        `
+                    }
+                </div>
+            </div>
+        `);
+        
+        app.appendChild(node);
+    }
+    
+    function showAddAdminForm() {
+        const app = qs('#app');
+        app.innerHTML = '';
+        
+        const node = el(`
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">Add New Administrator</h1>
+                    <button class="btn btn-secondary" onclick="manageAdmins()">
+                        ← Back to Admin Management
+                    </button>
+                </div>
+                
+                <div class="form-container">
+                    <div class="card p-4">
+                        <div class="alert alert-success">
+                            <strong>Note:</strong> You are creating a new administrator account.
+                            The new admin will have full access to the system.
+                        </div>
+                        
+                        <form id="addAdminForm">
+                            <div class="form-group">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" class="form-input" id="newAdminName" required 
+                                       placeholder="Enter full name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Email Address *</label>
+                                <input type="email" class="form-input" id="newAdminEmail" required 
+                                       placeholder="admin@yourdomain.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-input" id="newAdminPhone" 
+                                       placeholder="+91 9876543210">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Temporary Password *</label>
+                                <input type="password" class="form-input" id="newAdminPassword" required 
+                                       placeholder="Create initial password">
+                                <p style="font-size: 12px; color: #94a3b8; margin-top: 4px;">
+                                    User can change password after first login
+                                </p>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Confirm Password *</label>
+                                <input type="password" class="form-input" id="newAdminConfirmPassword" required 
+                                       placeholder="Confirm password">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Send Registration Instructions</label>
+                                <div style="display: flex; align-items: center; gap: 8px; margin-top: 8px;">
+                                    <input type="checkbox" id="sendInstructions" checked>
+                                    <label for="sendInstructions" style="color: #94a3b8; font-size: 14px;">
+                                        Email registration details to new admin
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div style="display: flex; gap: 12px; margin-top: 32px;">
+                                <button type="submit" class="btn btn-primary" style="flex: 1;">
+                                    Create Admin Account
+                                </button>
+                                <button type="button" class="btn btn-secondary" onclick="manageAdmins()" style="flex: 1;">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        `);
+        
+        app.appendChild(node);
+        
+        qs('#addAdminForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = qs('#newAdminName').value;
+            const email = qs('#newAdminEmail').value;
+            const phone = qs('#newAdminPhone').value;
+            const password = qs('#newAdminPassword').value;
+            const confirmPassword = qs('#newAdminConfirmPassword').value;
+            
+            // Validation
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            const users = storageGet('users') || [];
+            
+            // Check if email already exists
+            if (users.some(u => u.email === email)) {
+                alert('An account with this email already exists!');
+                return;
+            }
+            
+            // Create new admin
+            const newAdmin = {
+                id: uid('admin'),
+                name: name,
+                email: email,
+                phone: phone || '',
+                password: password,
+                role: 'admin',
+                createdAt: new Date().toISOString(),
+                createdBy: currentAdmin.id
+            };
+            
+            users.push(newAdmin);
+            storageSet('users', users);
+            
+            // Show success
+            alert(`Admin account created successfully!\n\nEmail: ${email}\nPassword: ${password}`);
+            
+            // Redirect back to admin management
+            manageAdmins();
+        });
+    }
+    
+    function removeAdmin(adminId) {
+        if (!confirm('Are you sure you want to remove this admin? This action cannot be undone.')) {
+            return;
+        }
+        
+        if (adminId === currentAdmin.id) {
+            alert('You cannot remove your own account!');
+            return;
+        }
+        
+        const users = storageGet('users') || [];
+        const userIndex = users.findIndex(u => u.id === adminId && u.role === 'admin');
+        
+        if (userIndex !== -1) {
+            users.splice(userIndex, 1);
+            storageSet('users', users);
+            alert('Admin removed successfully!');
+            manageAdmins();
+        }
+    }
+    
+    // ========== OTHER EXISTING FUNCTIONS ==========
+    
+    function addNewTechnician() {
+        const app = qs('#app');
+        app.innerHTML = '';
+        
+        const node = el(`
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">Add New Technician</h1>
+                    <button class="btn btn-secondary" onclick="renderDashboard()">
+                        ← Back to Dashboard
+                    </button>
+                </div>
+                
+                <div class="form-container">
+                    <div class="card p-4">
+                        <form id="addTechForm">
+                            <div class="form-group">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" class="form-input" id="techName" required 
+                                       placeholder="Enter technician name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Email Address *</label>
+                                <input type="email" class="form-input" id="techEmail" required 
+                                       placeholder="techsgelectronics.in">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-input" id="techPhone" required 
+                                       placeholder="+91 9876543210">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Address</label>
+                                <textarea class="form-textarea" id="techAddress" rows="2"
+                                          placeholder="Enter address"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Specialization *</label>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 8px;">
+                                    <label style="display: flex; align-items: center; gap: 8px;">
+                                        <input type="checkbox" name="specialization" value="Washing Machine">
+                                        <span style="color: #94a3b8;">Washing Machine</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px;">
+                                        <input type="checkbox" name="specialization" value="AC">
+                                        <span style="color: #94a3b8;">AC</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px;">
+                                        <input type="checkbox" name="specialization" value="Refrigerator">
+                                        <span style="color: #94a3b8;">Refrigerator</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px;">
+                                        <input type="checkbox" name="specialization" value="TV">
+                                        <span style="color: #94a3b8;">TV</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px;">
+                                        <input type="checkbox" name="specialization" value="Microwave Oven">
+                                        <span style="color: #94a3b8;">Microwave</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px;">
+                                        <input type="checkbox" name="specialization" value="Water Purifier">
+                                        <span style="color: #94a3b8;">Water Purifier</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Password *</label>
+                                <input type="password" class="form-input" id="techPassword" required 
+                                       placeholder="Create password">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Confirm Password *</label>
+                                <input type="password" class="form-input" id="techConfirmPassword" required 
+                                       placeholder="Confirm password">
+                            </div>
+                            
+                            <div style="display: flex; gap: 12px; margin-top: 32px;">
+                                <button type="submit" class="btn btn-primary" style="flex: 1;">
+                                    Add Technician
+                                </button>
+                                <button type="button" class="btn btn-secondary" onclick="renderDashboard()" style="flex: 1;">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        `);
+        
+        app.appendChild(node);
+        
+        qs('#addTechForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = qs('#techName').value;
+            const email = qs('#techEmail').value;
+            const phone = qs('#techPhone').value;
+            const address = qs('#techAddress').value;
+            const password = qs('#techPassword').value;
+            const confirmPassword = qs('#techConfirmPassword').value;
+            
+            // Get specializations
+            const specialization = Array.from(qsa('input[name="specialization"]:checked'))
+                .map(cb => cb.value);
+            
+            if (specialization.length === 0) {
+                alert('Please select at least one specialization!');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            const users = storageGet('users') || [];
+            
+            if (users.some(u => u.email === email)) {
+                alert('An account with this email already exists!');
+                return;
+            }
+            
+            const newTech = {
+                id: uid('tech'),
+                name: name,
+                email: email,
+                phone: phone,
+                address: address,
+                password: password,
+                role: 'technician',
+                specialization: specialization,
+                createdAt: new Date().toISOString(),
+                createdBy: currentAdmin.id
+            };
+            
+            users.push(newTech);
+            storageSet('users', users);
+            
+            alert(`Technician added successfully!\n\nName: ${name}\nEmail: ${email}`);
+            renderDashboard();
+        });
+    }
+    
+    function viewReports() {
+        if (!checkAuth()) return;
+        
+        const app = qs('#app');
+        app.innerHTML = '';
+        
+        const requests = storageGet('serviceRequests') || [];
+        const users = storageGet('users') || [];
+        
+        // Calculate statistics
+        const monthlyRequests = {};
+        const categoryStats = {};
+        const statusStats = {};
+        
+        requests.forEach(req => {
+            // Monthly stats
+            const month = new Date(req.createdAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+            monthlyRequests[month] = (monthlyRequests[month] || 0) + 1;
+            
+            // Category stats
+            const category = req.category;
+            categoryStats[category] = (categoryStats[category] || 0) + 1;
+            
+            // Status stats
+            const status = req.status || 'pending';
+            statusStats[status] = (statusStats[status] || 0) + 1;
+        });
+        
+        const node = el(`
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">System Reports</h1>
+                    <div style="display: flex; gap: 12px;">
+                        <button class="btn btn-secondary" onclick="renderDashboard()">
+                            ← Back to Dashboard
+                        </button>
+                        <button class="btn btn-primary" onclick="generateReport()">
+                            📥 Download Report
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Summary Stats -->
+                <div class="stats-grid mb-8">
+                    <div class="stat-card">
+                        <div class="stat-number">${requests.length}</div>
+                        <div class="stat-label">Total Requests</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${users.length}</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${Object.keys(statusStats).length}</div>
+                        <div class="stat-label">Status Types</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${Object.keys(categoryStats).length}</div>
+                        <div class="stat-label">Service Categories</div>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 24px;">
+                    <!-- Status Distribution -->
+                    <div class="card">
+                        <h3 style="color: white; margin-bottom: 20px;">Status Distribution</h3>
+                        <div class="user-list">
+                            ${Object.entries(statusStats).map(([status, count]) => `
+                                <div class="user-item">
+                                    <div class="user-info">
+                                        <h4>${status}</h4>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <span class="stat-number" style="font-size: 20px;">${count}</span>
+                                        <span class="status-badge status-${status}">${status}</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <!-- Category Distribution -->
+                    <div class="card">
+                        <h3 style="color: white; margin-bottom: 20px;">Service Categories</h3>
+                        <div class="user-list">
+                            ${Object.entries(categoryStats).map(([category, count]) => `
+                                <div class="user-item">
+                                    <div class="user-info">
+                                        <h4>${category}</h4>
+                                        <p>${count} requests</p>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <div style="width: 100px; height: 8px; background: #475569; border-radius: 4px; overflow: hidden;">
+                                            <div style="height: 100%; width: ${(count / Math.max(...Object.values(categoryStats))) * 100}%; background: var(--purple);"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Monthly Trends -->
+                <div class="card mt-8">
+                    <h3 style="color: white; margin-bottom: 20px;">Monthly Request Trends</h3>
+                    <div style="height: 300px; display: flex; align-items: flex-end; gap: 20px; padding: 20px;">
+                        ${Object.entries(monthlyRequests).map(([month, count]) => {
+                            const maxCount = Math.max(...Object.values(monthlyRequests));
+                            const height = (count / maxCount) * 200;
+                            return `
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                                    <div style="width: 40px; height: ${height}px; background: linear-gradient(to top, var(--purple), var(--orange)); border-radius: 4px;"></div>
+                                    <div style="color: #94a3b8; font-size: 12px; transform: rotate(-45deg);">${month}</div>
+                                    <div style="color: white; font-weight: 600;">${count}</div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+                
+                <!-- User Breakdown -->
+                <div class="card mt-8">
+                    <h3 style="color: white; margin-bottom: 20px;">User Breakdown</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                        <div style="text-align: center;">
+                            <div class="stat-number">${users.filter(u => u.role === 'admin').length}</div>
+                            <div class="stat-label">Administrators</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="stat-number">${users.filter(u => u.role === 'technician').length}</div>
+                            <div class="stat-label">Technicians</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="stat-number">${users.filter(u => u.role === 'customer').length}</div>
+                            <div class="stat-label">Customers</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `);
+        
+        app.appendChild(node);
+    }
+    
+    function generateReport() {
+        const requests = storageGet('serviceRequests') || [];
+        const users = storageGet('users') || [];
+        
+        const report = {
+            generatedAt: new Date().toISOString(),
+            generatedBy: currentAdmin.name,
+            summary: {
+                totalRequests: requests.length,
+                totalUsers: users.length,
+                admins: users.filter(u => u.role === 'admin').length,
+                technicians: users.filter(u => u.role === 'technician').length,
+                customers: users.filter(u => u.role === 'customer').length
+            },
+            recentRequests: requests.slice(-10).map(req => ({
+                id: req.id.slice(-6),
+                customer: req.customerName,
+                appliance: `${req.brand} ${req.category}`,
+                status: req.status,
+                createdAt: req.createdAt
+            }))
+        };
+        
+        // Create downloadable report
+        const reportText = `
+SG Electronics - System Report
+================================
+Generated: ${new Date(report.generatedAt).toLocaleString()}
+Generated By: ${report.generatedBy}
+
+SUMMARY
+-------
+Total Service Requests: ${report.summary.totalRequests}
+Total Users: ${report.summary.totalUsers}
+  - Administrators: ${report.summary.admins}
+  - Technicians: ${report.summary.technicians}
+  - Customers: ${report.summary.customers}
+
+RECENT REQUESTS
+---------------
+${report.recentRequests.map(req => `
+ID: #${req.id}
+Customer: ${req.customer}
+Appliance: ${req.appliance}
+Status: ${req.status}
+Created: ${new Date(req.createdAt).toLocaleDateString()}
+`).join('\n')}
+
+END OF REPORT
+=============
+        `;
+        
+        // Create download link
+        const blob = new Blob([reportText], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `sg-report-${new Date().toISOString().split('T')[0]}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        alert('Report downloaded successfully!');
+    }
+    
+    function showSystemInfo() {
+        const app = qs('#app');
+        app.innerHTML = '';
+        
+        const requests = storageGet('serviceRequests') || [];
+        const users = storageGet('users') || [];
+        
+        const node = el(`
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">System Information</h1>
+                    <button class="btn btn-secondary" onclick="renderDashboard()">
+                        ← Back to Dashboard
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <h3 style="color: white; margin-bottom: 20px;">System Overview</h3>
+                    
+                    <div style="display: grid; gap: 16px;">
+                        <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #475569;">
+                            <span style="color: #94a3b8;">System Version:</span>
+                            <span style="color: white; font-weight: 600;">SG ELECTRONICS Platform 2.0</span>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #475569;">
+                            <span style="color: #94a3b8;">Data Storage:</span>
+                            <span style="color: white; font-weight: 600;">Local Storage</span>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #475569;">
+                            <span style="color: #94a3b8;">Total Data Records:</span>
+                            <span style="color: white; font-weight: 600;">${requests.length + users.length}</span>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #475569;">
+                            <span style="color: #94a3b8;">Last Data Backup:</span>
+                            <span style="color: white; font-weight: 600;">${new Date().toLocaleString()}</span>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #475569;">
+                            <span style="color: #94a3b8;">Browser Support:</span>
+                            <span style="color: white; font-weight: 600;">Chrome, Firefox, Edge, Safari</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mt-8">
+                    <h3 style="color: white; margin-bottom: 20px;">System Maintenance</h3>
+                    
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <button class="btn btn-secondary" onclick="backupData()">
+                            💾 Backup Data
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearOldData()">
+                            🗑️ Clear Old Data
+                        </button>
+                        <button class="btn btn-secondary" onclick="resetDemoData()">
+                            🔄 Reset Demo Data
+                        </button>
+                        <button class="btn btn-danger" onclick="clearAllData()">
+                            🚨 Clear All Data
+                        </button>
+                    </div>
+                    
+                    <div style="margin-top: 24px; padding: 16px; background: rgba(239, 68, 68, 0.1); border-radius: 8px; border: 1px solid #ef4444;">
+                        <h4 style="color: #ef4444; margin-bottom: 8px;">⚠️ Warning: Data Operations</h4>
+                        <p style="color: #94a3b8; font-size: 14px;">
+                            Backup your data regularly. "Clear All Data" will remove all service requests and users.
+                            This action cannot be undone.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card mt-8">
+                    <h3 style="color: white; margin-bottom: 20px;">Current Session</h3>
+                    
+                    <div style="display: grid; gap: 12px;">
+                        <div style="background: rgba(51, 65, 85, 0.5); padding: 16px; border-radius: 8px;">
+                            <p style="color: #94a3b8; margin-bottom: 4px;">Logged in as:</p>
+                            <p style="color: white; font-weight: 600;">${currentAdmin.name} (${currentAdmin.email})</p>
+                        </div>
+                        
+                        <div style="background: rgba(51, 65, 85, 0.5); padding: 16px; border-radius: 8px;">
+                            <p style="color: #94a3b8; margin-bottom: 4px;">Session Started:</p>
+                            <p style="color: white; font-weight: 600;">${new Date().toLocaleString()}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `);
+        
+        app.appendChild(node);
+    }
+    
+    function backupData() {
+        const data = {
+            serviceRequests: storageGet('serviceRequests') || [],
+            users: storageGet('users') || [],
+            backupTime: new Date().toISOString(),
+            backedUpBy: currentAdmin.name
+        };
+        
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `sg-backup-${new Date().toISOString().split('T')[0]}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        
+        alert('Data backup created successfully!');
+    }
+    
+    function clearOldData() {
+        if (!confirm('Clear service requests older than 30 days?')) return;
+        
+        const requests = storageGet('serviceRequests') || [];
+        const thirtyDaysAgo = new Date();
+        thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+        
+        const filteredRequests = requests.filter(req => {
+            const reqDate = new Date(req.createdAt);
+            return reqDate >= thirtyDaysAgo;
+        });
+        
+        const removedCount = requests.length - filteredRequests.length;
+        storageSet('serviceRequests', filteredRequests);
+        
+        alert(`Cleared ${removedCount} old service requests.`);
+        renderDashboard();
+    }
+    
+    function resetDemoData() {
+        if (!confirm('Reset to demo data? This will replace all current data.')) return;
+        
+        // Clear and reinitialize
+        localStorage.clear();
+        ensureData();
+        
+        currentAdmin = storageGet('currentAdmin');
+        updateAuthUI();
+        
+        alert('Demo data reset successfully!');
+        renderDashboard();
+    }
+    
+    function clearAllData() {
+        if (!confirm('🚨 WARNING: This will delete ALL data including service requests and users!\n\nAre you absolutely sure?')) {
+            return;
+        }
+        
+        const password = prompt('Enter admin password to confirm:');
+        if (password !== currentAdmin.password) {
+            alert('Incorrect password! Operation cancelled.');
+            return;
+        }
+        
+        localStorage.clear();
+        currentAdmin = null;
+        
+        alert('All data cleared successfully!');
+        showLoginForm();
+    }
+    
+    function viewRequest(requestId) {
+        const requests = storageGet('serviceRequests') || [];
+        const request = requests.find(r => r.id === requestId);
+        
+        if (!request) {
+            alert('Request not found!');
+            return;
+        }
+        
+        const users = storageGet('users') || [];
+        const customer = users.find(u => u.id === request.userId);
+        
+        qs('#viewModalContent').innerHTML = `
+            <div>
+                <h4 style="color: white; margin-bottom: 16px;">Request Details</h4>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px;">
+                    <div>
+                        <p style="color: #94a3b8; font-size: 14px; margin-bottom: 4px;">Service ID</p>
+                        <p style="color: white; font-weight: 600;">#${request.id.slice(-6)}</p>
+                    </div>
+                    <div>
+                        <p style="color: #94a3b8; font-size: 14px; margin-bottom: 4px;">Status</p>
+                        <span class="status-badge status-${request.status || 'pending'}">${request.status || 'Pending'}</span>
+                    </div>
+                </div>
+                
+                <h5 style="color: white; margin-bottom: 12px;">Customer Information</h5>
+                <div style="background: rgba(51, 65, 85, 0.5); padding: 16px; border-radius: 8px; margin-bottom: 24px;">
+                    <p style="color: white; margin-bottom: 8px;"><strong>Name:</strong> ${escapeHtml(request.customerName)}</p>
+                    <p style="color: white; margin-bottom: 8px;"><strong>Contact:</strong> ${escapeHtml(request.contactNumber)}</p>
+                    <p style="color: white; margin-bottom: 8px;"><strong>Email:</strong> ${escapeHtml(request.email)}</p>
+                    <p style="color: white;"><strong>Location:</strong> ${escapeHtml(request.location)}</p>
+                </div>
+                
+                <h5 style="color: white; margin-bottom: 12px;">Service Details</h5>
+                <div style="background: rgba(51, 65, 85, 0.5); padding: 16px; border-radius: 8px; margin-bottom: 24px;">
+                    <p style="color: white; margin-bottom: 8px;"><strong>Appliance:</strong> ${escapeHtml(request.brand)} ${escapeHtml(request.category)}</p>
+                    <p style="color: white; margin-bottom: 8px;"><strong>Model:</strong> ${escapeHtml(request.model || 'N/A')}</p>
+                    <p style="color: white; margin-bottom: 8px;"><strong>Service Type:</strong> ${escapeHtml(request.serviceType)}</p>
+                    ${request.preferredTime ? 
+                        `<p style="color: white; margin-bottom: 8px;"><strong>Preferred Time:</strong> ${new Date(request.preferredTime).toLocaleString()}</p>` : 
+                        ''
+                    }
+                    <p style="color: white; margin-bottom: 8px;"><strong>Description:</strong></p>
+                    <p style="color: #94a3b8;">${escapeHtml(request.description)}</p>
+                </div>
+                
+                ${request.assignedTo ? 
+                    `<div>
+                        <h5 style="color: white; margin-bottom: 12px;">Assignment Details</h5>
+                        <div style="background: rgba(51, 65, 85, 0.5); padding: 16px; border-radius: 8px;">
+                            <p style="color: white; margin-bottom: 8px;"><strong>Assigned To:</strong> ${escapeHtml(request.assignedName)}</p>
+                            <p style="color: white;"><strong>Assigned At:</strong> ${new Date(request.updatedAt).toLocaleString()}</p>
+                        </div>
+                    </div>` : 
+                    ''
+                }
+                
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                    <button class="btn btn-primary" onclick="showAssignModal('${request.id}')" style="flex: 1;">
+                        ${request.assignedTo ? 'Reassign' : 'Assign Technician'}
+                    </button>
+                    <button class="btn btn-secondary" onclick="updateStatus('${request.id}')" style="flex: 1;">
+                        Update Status
+                    </button>
+                </div>
+            </div>
+        `;
+        
+        openModal('viewModal');
+    }
+    
+    function showAssignModal(requestId) {
+        const requests = storageGet('serviceRequests') || [];
+        const request = requests.find(r => r.id === requestId);
+        const users = storageGet('users') || [];
+        const technicians = users.filter(u => u.role === 'technician');
+        
+        qs('#assignModalContent').innerHTML = `
+            <div>
+                <h4 style="color: white; margin-bottom: 16px;">Assign Technician</h4>
+                <p style="color: #94a3b8; margin-bottom: 24px;">
+                    Assign a technician for request #${request.id.slice(-6)}
+                </p>
+                
+                <div class="form-group">
+                    <label class="form-label">Select Technician</label>
+                    <select class="form-select" id="assignTechnician">
+                        <option value="">-- Select Technician --</option>
+                        ${technicians.map(tech => `
+                            <option value="${tech.id}" ${request.assignedTo === tech.id ? 'selected' : ''}>
+                                ${escapeHtml(tech.name)} - ${escapeHtml(tech.specialization?.join(', ') || 'General')}
+                            </option>
+                        `).join('')}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select class="form-select" id="assignStatus">
+                        <option value="assigned" ${request.status === 'assigned' ? 'selected' : ''}>Assigned</option>
+                        <option value="in-progress" ${request.status === 'in-progress' ? 'selected' : ''}>In Progress</option>
+                        <option value="pending" ${request.status === 'pending' ? 'selected' : ''}>Pending</option>
+                    </select>
+                </div>
+                
+                <div style="display: flex; gap: 12px; margin-top: 32px;">
+                    <button class="btn btn-primary" onclick="assignTechnician('${requestId}')" style="flex: 1;">
+                        Assign
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeModal()" style="flex: 1;">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        `;
+        
+        openModal('assignModal');
+    }
+    
+    function assignTechnician(requestId) {
+        const technicianId = qs('#assignTechnician').value;
+        const status = qs('#assignStatus').value;
+        
+        if (!technicianId) {
+            alert('Please select a technician!');
+            return;
+        }
+        
+        const requests = storageGet('serviceRequests') || [];
+        const users = storageGet('users') || [];
+        
+        const requestIndex = requests.findIndex(r => r.id === requestId);
+        if (requestIndex === -1) {
+            alert('Request not found!');
+            return;
+        }
+        
+        const technician = users.find(u => u.id === technicianId);
+        if (!technician) {
+            alert('Technician not found!');
+            return;
+        }
+        
+        // Update request
+        requests[requestIndex].assignedTo = technicianId;
+        requests[requestIndex].assignedName = technician.name;
+        requests[requestIndex].status = status;
+        requests[requestIndex].updatedAt = new Date().toISOString();
+        
+        storageSet('serviceRequests', requests);
+        
+        // Show success message
+        alert(`Request assigned to ${technician.name} successfully!`);
+        
+        // Refresh the view
+        closeModal();
+        if (qs('#viewModal').classList.contains('active')) {
+            viewRequest(requestId);
+        } else {
+            renderDashboard();
+        }
+    }
+    
+    function updateStatus(requestId) {
+        const newStatus = prompt('Enter new status (pending, assigned, in-progress, completed, cancelled):');
+        if (!newStatus || !['pending', 'assigned', 'in-progress', 'completed', 'cancelled'].includes(newStatus)) {
+            return;
+        }
+        
+        const requests = storageGet('serviceRequests') || [];
+        const requestIndex = requests.findIndex(r => r.id === requestId);
+        
+        if (requestIndex !== -1) {
+            requests[requestIndex].status = newStatus;
+            requests[requestIndex].updatedAt = new Date().toISOString();
+            storageSet('serviceRequests', requests);
+            
+            alert('Status updated successfully!');
+            
+            // Refresh the view
+            closeModal();
+            renderDashboard();
+        }
+    }
+    
+    function viewUserRequests(userId) {
+        const requests = storageGet('serviceRequests') || [];
+        const userRequests = requests.filter(r => r.userId === userId);
+        const users = storageGet('users') || [];
+        const user = users.find(u => u.id === userId);
+        
+        if (!user) {
+            alert('User not found!');
+            return;
+        }
+        
+        const app = qs('#app');
+        app.innerHTML = '';
+        
+        const node = el(`
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">${escapeHtml(user.name)}'s Service Requests</h1>
+                    <button class="btn btn-secondary" onclick="viewAllUsers()">
+                        ← Back to Users
+                    </button>
+                </div>
+                
+                <div class="card mb-4">
+                    <div style="display: flex; gap: 20px; align-items: center;">
+                        <div>
+                            <h4 style="color: white; margin-bottom: 8px;">Customer Information</h4>
+                            <p style="color: #94a3b8; margin-bottom: 4px;">Email: ${escapeHtml(user.email)}</p>
+                            <p style="color: #94a3b8; margin-bottom: 4px;">Phone: ${escapeHtml(user.phone || 'N/A')}</p>
+                            <p style="color: #94a3b8;">Address: ${escapeHtml(user.address || 'N/A')}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Requests Table -->
+                <div class="card">
+                    ${userRequests.length === 0 ? 
+                        `<p class="text-center" style="color: #94a3b8; padding: 40px;">
+                            No service requests found for this customer.
+                        </p>` : 
+                        `
+                        <div style="overflow-x: auto;">
+                            <table class="requests-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Appliance</th>
+                                        <th>Service Type</th>
+                                        <th>Technician</th>
+                                        <th>Status</th>
+                                        <th>Created</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${userRequests.map(req => `
+                                        <tr>
+                                            <td>#${req.id.slice(-6)}</td>
+                                            <td>${escapeHtml(req.brand)} ${escapeHtml(req.category)}</td>
+                                            <td>${escapeHtml(req.serviceType)}</td>
+                                            <td>${req.assignedName ? escapeHtml(req.assignedName) : 'Unassigned'}</td>
+                                            <td><span class="status-badge status-${req.status || 'pending'}">${escapeHtml(req.status || 'Pending')}</span></td>
+                                            <td>${new Date(req.createdAt).toLocaleDateString()}</td>
+                                            <td>
+                                                <button class="btn btn-small" onclick="viewRequest('${req.id}')">View</button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                        `
+                    }
+                </div>
+            </div>
+        `);
+        
+        app.appendChild(node);
+    }
+    
+    function filterRequests(status) {
+        // Update filter buttons
+        qsa('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        // In a real app, this would filter the table
+        if (status !== 'all') {
+            const requests = storageGet('serviceRequests') || [];
+            const filtered = requests.filter(r => r.status === status);
+            alert(`Showing ${filtered.length} ${status} requests`);
+        }
+    }
+    
+    function refreshData() {
+        renderDashboard();
+    }
+    
+    // ========== INITIALIZATION ==========
+    window.addEventListener('load', () => {
+        ensureData();
+        updateAuthUI();
+        
+        // Setup navigation
+        qsa('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                qsa('.nav-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                
+                const href = link.getAttribute('href');
+                if (href === '#dashboard') {
+                    renderDashboard();
+                } else if (href === '#requests') {
+                    viewAllRequests();
+                } else if (href === '#users') {
+                    viewAllUsers();
+                } else if (href === '#reports') {
+                    viewReports();
+                }
+            });
+        });
+        
+        // Close modal on outside click
+        qsa('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        });
+        
+        // Check authentication and render
+        if (!currentAdmin) {
+            showLoginForm();
+        } else {
+            renderDashboard();
+        }
+    });
+    
+    // ========== GLOBAL FUNCTIONS ==========
+    window.showLoginForm = showLoginForm;
+    window.showSignupForm = showSignupForm;
+    window.switchTab = switchTab;
+    window.logout = logout;
+    window.renderDashboard = renderDashboard;
+    window.viewAllRequests = viewAllRequests;
+    window.viewAllUsers = viewAllUsers;
+    window.viewRequest = viewRequest;
+    window.showAssignModal = showAssignModal;
+    window.updateStatus = updateStatus;
+    window.viewUserRequests = viewUserRequests;
+    window.filterRequests = filterRequests;
+    window.refreshData = refreshData;
+    window.closeModal = closeModal;
+    window.manageAdmins = manageAdmins;
+    window.addNewTechnician = addNewTechnician;
+    window.viewReports = viewReports;
+    window.showSystemInfo = showSystemInfo;
+    window.generateReport = generateReport;
+    window.backupData = backupData;
+    window.clearOldData = clearOldData;
+    window.resetDemoData = resetDemoData;
+    window.clearAllData = clearAllData;
+    
+    // User management functions
+    window.deleteUser = deleteUser;
+    window.selectAllUsers = selectAllUsers;
+    window.deselectAllUsers = deselectAllUsers;
+    window.toggleUserSelection = toggleUserSelection;
+    window.deleteSelectedUsers = deleteSelectedUsers;
+    window.exportUsersToExcel = exportUsersToExcel;
+    window.exportRequestsToExcel = exportRequestsToExcel;
+    </script>
+</body>
+</html>
